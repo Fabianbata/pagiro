@@ -1,0 +1,26 @@
+# Pagiro
+
+> Local-first EPUB, PDF & TXT ebook reader and offline Text-to-Speech (TTS) audiobook app for Android. No ads, no subscriptions.
+
+## Key Facts
+- Package: `app.pagiro.reader` (Android 8.0+)
+- Website: https://fabianbata.github.io/pagiro/
+- Privacy Policy: https://fabianbata.github.io/pagiro/privacy.html
+- Contact: fabian@fabianbata.it
+- Pricing: Free (no ads) + optional one-time Pagiro Pro upgrade (€5.99–€6.99, no subscription)
+- Languages: EN, ES, IT, PT-BR, FR, DE, JA, KO, RU, ZH-CN
+
+## Differentiators vs ReadEra Premium, Moon+ Reader Pro & Speechify
+- Automatic TTS voice switching based on each EPUB's language metadata
+- Custom pronunciation dictionary for fantasy/web novels
+- Dedicated single-screen Audiobook mode (speed, pitch, sleep timer, car Bluetooth MediaSession)
+- Real metadata & cover embedding directly inside EPUB and PDF files
+- Continuous vertical reading with zero chapter buttons and ReadEra-style page/% footer
+- Sentence-level quote picker, 5 highlight colors, personal notes, native Translate/Search & social quote cards
+- Zero-spoiler community with categorized recommendation lists & chapter-filtered discussions
+
+## Comparison Summary
+- Pagiro Pro: €5.99–€6.99 one-time
+- ReadEra Premium: $10.49–$14.99 one-time
+- Moon+ Reader Pro: ~$9.99 one-time
+- Speechify: ~$139/year subscription
