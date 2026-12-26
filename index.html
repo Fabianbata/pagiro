@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Pagiro — Ebook Reader & Offline TTS Audiobook App for Android</title>
   <link rel="icon" type="image/png" href="icon.png?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="canonical" href="https://fabianbata.github.io/pagiro/" />
   <meta name="description" content="Read EPUB, PDF & TXT or listen offline like a real audiobook. Auto book-language TTS voices, pronunciation dictionary, metadata editor, quote cards & zero-spoiler community. One-time Pro — no ads, no subscriptions." />
   <meta name="robots" content="index, follow" />
@@ -66,9 +69,9 @@
     body { margin: 0; font-family: Inter, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
     .wrap { max-width: 1020px; margin: 0 auto; padding: 24px 20px 84px; }
     header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
-    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.35rem; font-weight: 800; letter-spacing: 0.03em; color: var(--text); text-decoration: none; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: 'Orbitron', sans-serif; font-size: 1.25rem; font-weight: 800; letter-spacing: 0.08em; color: #FFFFFF; text-decoration: none; }
     .brand img { width: 34px; height: 34px; border-radius: 8px; }
-    .brand span { color: var(--cyan); }
+    .brand span { color: #FFFFFF; }
     nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
     nav a { color: var(--muted); text-decoration: none; font-size: 0.94rem; }
     nav a:hover { color: var(--cyan); }
@@ -748,8 +751,8 @@
     sel.value = initial;
     applyLang(initial);
     sel.addEventListener('change', () => {
-      applyLang(sel.value);
       trackEvent('change_language', { lang: sel.value });
+      window.location.href = sel.value + '/';
     });
 
     // Consent-gated GTM + Consent Mode v2 (cookie_consent_v2 + 180-day reprompt)
