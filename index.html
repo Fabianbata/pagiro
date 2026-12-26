@@ -42,6 +42,24 @@
     }
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Is Pagiro free and ad-free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Pagiro Free lets you read EPUB, PDF and TXT books completely offline with zero ads. Optional Pagiro Pro is a one-time purchase (€5.99–€6.99) that unlocks background TTS, unlimited metadata edits, unlimited quotes and pronunciation rules." } },
+      { "@type": "Question", "name": "How does offline TTS voice reading work?", "acceptedAnswer": { "@type": "Answer", "text": "Pagiro uses Android's native Text-to-Speech engine locally on your device (Google HD, Samsung TTS, SherpaTTS), requiring zero internet or cloud subscriptions." } },
+      { "@type": "Question", "name": "Does Pagiro switch TTS voices automatically for books in different languages?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Pagiro reads each EPUB's language metadata and automatically selects the best matching offline voice installed on your phone." } },
+      { "@type": "Question", "name": "How is Pagiro better than ReadEra Premium, Moon+ Reader Pro or Speechify?", "acceptedAnswer": { "@type": "Answer", "text": "Pagiro Pro is cheaper (€5.99–€6.99 one-time vs $10.49–$14.99 ReadEra Premium or ~$139/year Speechify) and adds a pronunciation dictionary, auto book-language voice switching, real EPUB/PDF cover embedding, social quote cards and a zero-spoiler community." } },
+      { "@type": "Question", "name": "What is the pronunciation dictionary?", "acceptedAnswer": { "@type": "Answer", "text": "You can add custom word replacements (for fantasy names, web novel terms or acronyms) so the TTS narrator pronounces them correctly." } },
+      { "@type": "Question", "name": "Can Pagiro edit metadata and embed covers directly inside EPUB or PDF files?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can edit title, author, series and synopsis and embed a new cover image directly into the original EPUB or PDF file." } },
+      { "@type": "Question", "name": "Are my ebooks uploaded to any server?", "acceptedAnswer": { "@type": "Answer", "text": "Never. Your EPUB, PDF and TXT files stay strictly on your Android device. Google Sign-In is optional and only used to link your Pagiro Pro license." } },
+      { "@type": "Question", "name": "Does Pagiro work with screen off and car Bluetooth controls?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, in Pagiro Pro. It uses Android MediaSession with book cover art and play/pause/skip controls on lock screen, headphones and car Bluetooth." } },
+      { "@type": "Question", "name": "Can I highlight quotes, add notes, translate words and share cards?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Pick exact sentences, choose from 5 highlight colors, add personal notes, translate or search with one tap, export to Markdown, and create social media quote cards." } },
+      { "@type": "Question", "name": "Which languages and ebook formats does Pagiro support?", "acceptedAnswer": { "@type": "Answer", "text": "Pagiro supports EPUB, PDF and TXT formats and is natively translated into 10 languages: English, Spanish, Italian, Portuguese (Brazil), French, German, Japanese, Korean, Russian and Simplified Chinese." } }
+    ]
+  }
+  </script>
   <style>
     :root { --bg:#14171B; --surface:#1D2126; --elev:#2C3036; --line:#38424B; --blue:#2B5A98; --cyan:#5AA2D6; --text:#F4F6F8; --muted:#9AA7B4; }
     * { box-sizing: border-box; }
@@ -68,7 +86,22 @@
     .card h3 { margin: 0 0 8px; color: var(--cyan); font-size: 1.04rem; }
     .card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
     h2 { margin-top: 50px; font-size: 1.55rem; text-align: center; }
-    .table-wrap { overflow-x: auto; margin-top: 16px; border-radius: 14px; border: 1px solid var(--line); }
+    .table-wrap { overflow-x: auto; margin-top: 16px; border-radius: 14px; border: 1px solid var(--line); scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+    .table-wrap::-webkit-scrollbar { display: none; }
+    .swipe-hint { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 22px; }
+    .step { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+    .step-num { display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 50%; background: #142851; color: var(--cyan); font-weight: 800; font-size: 0.85rem; margin-bottom: 10px; }
+    .step h4 { margin: 0 0 6px; font-size: 1rem; color: var(--text); }
+    .step p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    .faq-list { margin-top: 22px; display: flex; flex-direction: column; gap: 12px; }
+    details.faq { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; }
+    details.faq[open] { border-color: rgba(90,162,214,0.45); }
+    details.faq summary { cursor: pointer; font-weight: 700; font-size: 0.98rem; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after { content: "+"; color: var(--cyan); font-size: 1.2rem; font-weight: 400; }
+    details.faq[open] summary::after { content: "−"; }
+    details.faq p { margin: 10px 0 0; font-size: 0.92rem; color: var(--muted); line-height: 1.6; }
     .cmp-toggle { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
     .cmp-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 8px 18px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: all .15s; }
     .cmp-btn.active { background: var(--blue); border-color: var(--cyan); color: #fff; }
@@ -175,6 +208,73 @@
         <h3 id="bctaTitle"></h3>
         <p id="bctaDesc"></p>
         <a class="cta" id="bottomCta" href="https://play.google.com/store/apps/details?id=app.pagiro.reader"></a>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h4>Import your files</h4>
+          <p>Open any EPUB, PDF or TXT from your phone, Downloads or WhatsApp — 100% locally and privately.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h4>Read or switch to Audiobook</h4>
+          <p>Enjoy continuous vertical reading with page &amp; % indicator, or tap Listen to start offline TTS right at your paragraph.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h4>Keep every quote &amp; progress</h4>
+          <p>Highlight in 5 colors, add notes, translate words, edit book covers and share quote cards for social media.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>Is Pagiro really free with no ads?</summary>
+          <p>Yes. Reading EPUB, PDF and TXT files, Grid/List views, Authors/Series grouping, foreground TTS, social quote cards and the zero-spoiler community are all free with zero ads. Optional Pagiro Pro is a single one-time payment (€5.99–€6.99) — never a monthly subscription.</p>
+        </details>
+        <details class="faq">
+          <summary>Does offline TTS work without internet?</summary>
+          <p>100%. Pagiro uses the TTS voices installed on your Android device (such as Google HD, Samsung TTS or SherpaTTS), requiring zero internet or cloud fees.</p>
+        </details>
+        <details class="faq">
+          <summary>Does Pagiro switch voices automatically when I open a book in another language?</summary>
+          <p>Yes. Pagiro reads each EPUB's language metadata and automatically selects the best matching offline voice installed on your phone.</p>
+        </details>
+        <details class="faq">
+          <summary>Why choose Pagiro over ReadEra Premium, Moon+ Reader Pro or Speechify?</summary>
+          <p>Speechify costs around $139/year, ReadEra Premium costs $10.49–$14.99, and Moon+ Reader Pro ~$9.99. Pagiro Pro is €5.99–€6.99 one-time and adds exclusive features: pronunciation dictionary, auto book-language voice, real EPUB/PDF cover embedding, quote cards and a zero-spoiler community.</p>
+        </details>
+        <details class="faq">
+          <summary>What is the pronunciation dictionary?</summary>
+          <p>Add custom replacements for character names, fantasy locations, acronyms or foreign words so the TTS narrator always pronounces them the way you expect.</p>
+        </details>
+        <details class="faq">
+          <summary>Can I fix missing book covers and embed metadata inside EPUB or PDF?</summary>
+          <p>Yes. Edit title, author, series and synopsis and embed a new cover directly inside the original EPUB or PDF file.</p>
+        </details>
+        <details class="faq">
+          <summary>Are my ebooks uploaded to any server?</summary>
+          <p>Never. Your EPUB, PDF and TXT files stay strictly on your Android device. Sign-in with Google is optional and only used to link your Pagiro Pro license.</p>
+        </details>
+        <details class="faq">
+          <summary>Does it work with the screen off and car Bluetooth controls?</summary>
+          <p>Yes in Pagiro Pro. Pagiro integrates Android MediaSession with book cover art and play/pause/skip controls on your lock screen, headphones and car dashboard.</p>
+        </details>
+        <details class="faq">
+          <summary>Can I highlight quotes, add notes, translate and share to social media?</summary>
+          <p>Yes. Pick exact sentences, choose from 5 highlight colors, attach personal notes, translate or search with one tap, export to Markdown, and generate clean quote cards ready to share.</p>
+        </details>
+        <details class="faq">
+          <summary>Which formats and languages does Pagiro support?</summary>
+          <p>Pagiro supports EPUB, PDF and TXT files and is natively localized in 10 languages: English, Spanish, Italian, Portuguese (Brazil), French, German, Japanese, Korean, Russian and Simplified Chinese.</p>
+        </details>
       </div>
     </section>
 
