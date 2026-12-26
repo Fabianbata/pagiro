@@ -3,9 +3,45 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pagiro — Ebook Reader & Offline TTS Audiobook App</title>
-  <link rel="icon" type="image/png" href="icon.png" />
-  <meta name="description" content="Read EPUB, PDF & TXT or listen offline with automatic book-language TTS voices, pronunciation dictionary, quote cards & zero-spoiler community." />
+  <title>Pagiro — Ebook Reader & Offline TTS Audiobook App for Android</title>
+  <link rel="icon" type="image/png" href="icon.png?v=2" />
+  <link rel="canonical" href="https://fabianbata.github.io/pagiro/" />
+  <meta name="description" content="Read EPUB, PDF & TXT or listen offline like a real audiobook. Auto book-language TTS voices, pronunciation dictionary, metadata editor, quote cards & zero-spoiler community. One-time Pro — no ads, no subscriptions." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#14171B" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Pagiro" />
+  <meta property="og:title" content="Pagiro — Ebook Reader & Offline TTS Audiobook App" />
+  <meta property="og:description" content="Better, cleaner & cheaper than ReadEra Premium. Read EPUB, PDF & TXT or listen offline with auto-language TTS voices. One-time purchase." />
+  <meta property="og:url" content="https://fabianbata.github.io/pagiro/" />
+  <meta property="og:image" content="https://fabianbata.github.io/pagiro/icon.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pagiro — Ebook Reader & Offline TTS Audiobook App" />
+  <meta name="twitter:description" content="Read EPUB, PDF & TXT or listen offline with auto book-language TTS voices, pronunciation dictionary & zero-spoiler community." />
+  <meta name="twitter:image" content="https://fabianbata.github.io/pagiro/icon.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Pagiro",
+    "operatingSystem": "Android 8.0+",
+    "applicationCategory": "BooksAndReferenceApplication",
+    "url": "https://fabianbata.github.io/pagiro/",
+    "image": "https://fabianbata.github.io/pagiro/icon.png",
+    "description": "Local-first EPUB, PDF & TXT ebook reader and offline TTS audiobook player with automatic book-language voices, pronunciation dictionary, real metadata embedding, quote cards, and zero-spoiler community.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR",
+      "description": "Free to read, optional one-time Pagiro Pro upgrade (€5.99–€6.99)"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Fabian Antonio Bata Barrios",
+      "email": "fabian@fabianbata.it"
+    }
+  }
+  </script>
   <style>
     :root { --bg:#14171B; --surface:#1D2126; --elev:#2C3036; --line:#38424B; --blue:#2B5A98; --cyan:#5AA2D6; --text:#F4F6F8; --muted:#9AA7B4; }
     * { box-sizing: border-box; }
@@ -32,7 +68,10 @@
     .card h3 { margin: 0 0 8px; color: var(--cyan); font-size: 1.04rem; }
     .card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
     h2 { margin-top: 50px; font-size: 1.55rem; text-align: center; }
-    .table-wrap { overflow-x: auto; margin-top: 20px; border-radius: 14px; border: 1px solid var(--line); }
+    .table-wrap { overflow-x: auto; margin-top: 16px; border-radius: 14px; border: 1px solid var(--line); }
+    .cmp-toggle { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+    .cmp-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 8px 18px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: all .15s; }
+    .cmp-btn.active { background: var(--blue); border-color: var(--cyan); color: #fff; }
     table { width: 100%; border-collapse: collapse; background: var(--surface); min-width: 620px; }
     th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; font-size: 0.92rem; }
     th { background: #142851; color: var(--text); }
@@ -43,17 +82,44 @@
     .bottom-cta p { margin: 0 0 22px; color: var(--muted); }
     footer { margin-top: 50px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
     footer a { color: var(--cyan); text-decoration: none; }
-    .cookie-banner { position: fixed; left: 16px; right: 16px; bottom: 16px; max-width: 640px; margin: 0 auto; background: #1D2126; border: 1px solid #38424B; border-radius: 14px; padding: 14px 16px; display: none; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.55); z-index: 99; flex-wrap: wrap; }
-    .cookie-banner p { margin: 0; font-size: 0.85rem; color: var(--muted); flex: 1; min-width: 200px; }
-    .cookie-actions { display: flex; gap: 8px; }
-    .btn-sm { border: 1px solid var(--line); background: transparent; color: var(--text); border-radius: 8px; padding: 7px 12px; cursor: pointer; font-size: 0.84rem; }
-    .btn-sm.accept { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 600; }
+    .cookie-reopen { position: fixed; bottom: 16px; left: 16px; width: 46px; height: 46px; border-radius: 50%; background: #1D2126; border: 1px solid rgba(90,162,214,0.35); color: #9AA7B4; display: none; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 10px 26px rgba(0,0,0,0.5); z-index: 9998; transition: border-color .2s, color .2s; }
+    .cookie-reopen:hover { border-color: #5AA2D6; color: #5AA2D6; }
+    .notice-panel { position: fixed; bottom: 16px; left: 16px; right: 16px; max-width: 520px; margin-left: auto; background: rgba(29,33,38,0.96); backdrop-filter: blur(16px); border: 1px solid #38424B; border-top: 3px solid #2B5A98; border-radius: 22px; padding: 20px 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.7); z-index: 9999; display: none; }
+    .notice-close { position: absolute; top: 14px; right: 14px; background: transparent; border: 0; color: #9AA7B4; cursor: pointer; padding: 4px 7px; border-radius: 999px; font-size: 16px; line-height: 1; }
+    .notice-close:hover { background: rgba(255,255,255,0.08); color: #F4F6F8; }
+    .notice-title { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1rem; margin: 0 0 6px; padding-right: 26px; }
+    .notice-body { font-size: 0.86rem; color: #C9D3DE; margin: 0 0 8px; line-height: 1.5; }
+    .notice-links { font-size: 0.78rem; color: #9AA7B4; margin: 0 0 14px; }
+    .notice-links a { color: #5AA2D6; text-decoration: underline; font-weight: 600; }
+    .notice-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn-primary-c { flex: 1; min-width: 155px; background: #2B5A98; border: 0; color: #fff; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.76rem; padding: 11px 16px; border-radius: 12px; cursor: pointer; }
+    .btn-primary-c:hover { background: #3B7ABB; }
+    .btn-prefs-c { background: rgba(255,255,255,0.06); border: 1px solid rgba(90,162,214,0.35); color: #5AA2D6; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.76rem; padding: 11px 14px; border-radius: 12px; cursor: pointer; }
+    .btn-prefs-c:hover { background: rgba(255,255,255,0.12); }
+    .btn-decline-c { background: transparent; border: 0; color: #9AA7B4; font-size: 0.78rem; padding: 8px 10px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .btn-decline-c:hover { color: #F4F6F8; }
+    .pmodal { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10000; }
+    .pmodal-card { width: 100%; max-width: 440px; background: #1D2126; border: 1px solid #38424B; border-radius: 22px; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.75); }
+    .pmodal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .pmodal-head h3 { margin: 0; font-size: 1.15rem; }
+    .pmodal-sub { margin: 0 0 16px; font-size: 0.8rem; color: #9AA7B4; }
+    .pref-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; background: rgba(255,255,255,0.04); border: 1px solid #38424B; border-radius: 14px; margin-bottom: 10px; }
+    .pref-row strong { display: block; font-size: 0.88rem; }
+    .pref-row span { display: block; font-size: 0.75rem; color: #9AA7B4; }
+    .switch { position: relative; width: 42px; height: 22px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; inset: 0; background: rgba(255,255,255,0.14); border-radius: 999px; transition: .2s; }
+    .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .2s; }
+    .switch input:checked + .slider { background: #5AA2D6; }
+    .switch input:checked + .slider:before { transform: translateX(20px); }
+    .switch input:disabled + .slider { opacity: 0.65; cursor: not-allowed; }
+    .pmodal-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <a class="brand" href="index.html"><img src="icon.png" alt="Pagiro logo" /><div>Pag<span>iro</span></div></a>
+      <a class="brand" href="index.html"><img src="icon.png?v=2" alt="Pagiro logo" /><div>Pag<span>iro</span></div></a>
       <nav>
         <a id="navFeatures" href="#features">Features</a>
         <a id="navCompare" href="#compare">Compare</a>
@@ -74,7 +140,7 @@
     </header>
 
     <section class="hero">
-      <img class="hero-logo" src="icon.png" alt="Pagiro" /><br/>
+      <img class="hero-logo" src="icon.png?v=2" alt="Pagiro" /><br/>
       <div class="badge">EPUB • PDF • TXT • 100% Offline</div>
       <h1 id="heroTitle"></h1>
       <p class="lead" id="heroLead"></p>
@@ -86,15 +152,19 @@
 
     <section id="compare">
       <h2 id="cmpTitle"></h2>
+      <div class="cmp-toggle" role="tablist">
+        <button class="cmp-btn active" id="cmpBtnFree" type="button">Free</button>
+        <button class="cmp-btn" id="cmpBtnPro" type="button">Pro (One-time)</button>
+      </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th id="thFeat"></th>
-              <th>Pagiro Pro</th>
-              <th>ReadEra Premium</th>
-              <th>Moon+ Reader Pro</th>
-              <th>Speechify</th>
+              <th id="thPagiro">Pagiro Free</th>
+              <th id="thReadEra">ReadEra Free</th>
+              <th id="thMoon">Moon+ Free</th>
+              <th id="thSpeech">Speechify Free</th>
             </tr>
           </thead>
           <tbody id="cmpBody"></tbody>
@@ -117,11 +187,48 @@
     </footer>
   </div>
 
-  <div class="cookie-banner" id="cookieBanner">
-    <p id="cookieText"></p>
-    <div class="cookie-actions">
-      <button class="btn-sm" id="cookieReject">Decline</button>
-      <button class="btn-sm accept" id="cookieAccept">Accept</button>
+  <!-- Floating re-open button (matches CookieBanner.astro) -->
+  <button id="site-pref-toggle" class="cookie-reopen" title="Privacy preferences" aria-label="Privacy preferences">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><path d="M8.5 8.5v.01"/><path d="M16 12.5v.01"/><path d="M12 16v.01"/><path d="M11 12v.01"/></svg>
+  </button>
+
+  <!-- Non-blocking Floating Notice Panel (GDPR / AEPD / Consent Mode v2) -->
+  <div id="site-notice-panel" class="notice-panel" role="region" aria-label="Privacy notice">
+    <button id="btn-site-notice-x" class="notice-close" aria-label="Close">✕</button>
+    <p class="notice-title"><span>🍪</span> <span id="ckTitle">Your privacy on Pagiro</span></p>
+    <p class="notice-body" id="cookieText"></p>
+    <p class="notice-links"><a id="ckPrivacyLink" href="privacy.html">Privacy Policy</a></p>
+    <div class="notice-actions">
+      <button id="btn-site-notice-accept" class="btn-primary-c">✓ Accept &amp; continue</button>
+      <button id="btn-site-notice-prefs" class="btn-prefs-c">Configure</button>
+      <button id="btn-site-notice-decline" class="btn-decline-c">Only necessary</button>
+    </div>
+  </div>
+
+  <!-- Granular Preferences Modal -->
+  <div id="site-privacy-dialog" class="pmodal" role="dialog" aria-modal="true">
+    <div class="pmodal-card">
+      <div class="pmodal-head">
+        <h3 id="pmTitle">Cookie Preferences</h3>
+        <button id="btn-privacy-dialog-close" class="notice-close" style="position:static" aria-label="Close">✕</button>
+      </div>
+      <p class="pmodal-sub" id="pmSub">Choose which categories to enable. You can change this anytime from the bottom-left button.</p>
+      <div class="pref-row">
+        <div><strong id="pmNecT">Necessary (Technical)</strong><span id="pmNecD">Essential for the website to work.</span></div>
+        <label class="switch"><input type="checkbox" checked disabled /><span class="slider"></span></label>
+      </div>
+      <div class="pref-row">
+        <div><strong id="pmAnaT">Analytics (Statistics)</strong><span id="pmAnaD">Anonymous traffic measurement (GA4 / GTM).</span></div>
+        <label class="switch"><input type="checkbox" id="pref-analytics-toggle" /><span class="slider"></span></label>
+      </div>
+      <div class="pref-row">
+        <div><strong id="pmMktT">Marketing &amp; Social</strong><span id="pmMktD">Optional embedded media &amp; campaigns.</span></div>
+        <label class="switch"><input type="checkbox" id="pref-marketing-toggle" /><span class="slider"></span></label>
+      </div>
+      <div class="pmodal-actions">
+        <button id="btn-save-privacy-prefs" class="btn-primary-c">Save preferences</button>
+        <button id="btn-reject-privacy-prefs" class="btn-decline-c">Reject non-essential</button>
+      </div>
     </div>
   </div>
 
@@ -175,12 +282,20 @@
         ct:"Compare Pagiro", tf:"Feature",
         rows:[
           ["Price","€5.99 – €6.99 (once)","$10.49 – $14.99 (once)","~$9.99 (once)","~$139 / year"],
+          ["Formats (EPUB / PDF / TXT)","Yes","Yes","Yes","PDF / TXT"],
           ["Offline background TTS","Yes","Yes","Basic","Cloud / Limited"],
-          ["Pronunciation dictionary","Yes","No","No","No"],
           ["Auto voice by book language","Yes","Limited","No","No"],
+          ["Pronunciation dictionary","Yes","No","No","No"],
+          ["Dedicated Audiobook mode","Yes","Basic","Basic","Yes"],
+          ["Car Bluetooth controls","Yes","Basic","No","Yes"],
+          ["Continuous vertical reading","Yes","Yes","Yes","No"],
           ["Embed covers in EPUB/PDF","Yes","App-only","No","No"],
+          ["Quotes, notes & 5 colors","Yes","Yes","Yes","No"],
+          ["Native Translate & Search","Yes","Yes","Yes","No"],
           ["Social quote cards","Yes","No","No","No"],
-          ["Zero-spoiler community","Yes","No","No","No"]
+          ["Zero-spoiler community","Yes","No","No","No"],
+          ["Custom fonts (.ttf/.otf)","Yes","Yes","Yes","No"],
+          ["No ads / No subscription","Yes","Yes","Yes","No"]
         ],
         bt:"Ready to upgrade how you read and listen?",
         bd:"Start free on Android today. Unlock Pagiro Pro once — keep it forever.",
@@ -203,12 +318,20 @@
         ct:"Compara Pagiro", tf:"Función",
         rows:[
           ["Precio","€5.99 – €6.99 (único)","$10.49 – $14.99 (único)","~$9.99 (único)","~$139 / año"],
+          ["Formatos (EPUB / PDF / TXT)","Sí","Sí","Sí","PDF / TXT"],
           ["TTS en segundo plano offline","Sí","Sí","Básico","Nube / Limitado"],
-          ["Diccionario de pronunciación","Sí","No","No","No"],
           ["Voz automática por idioma","Sí","Limitado","No","No"],
+          ["Diccionario de pronunciación","Sí","No","No","No"],
+          ["Modo Audiolibro dedicado","Sí","Básico","Básico","Sí"],
+          ["Controles Bluetooth coche","Sí","Básico","No","Sí"],
+          ["Lectura vertical continua","Sí","Sí","Sí","No"],
           ["Incrustar portada en EPUB/PDF","Sí","Solo en app","No","No"],
+          ["Citas, notas y 5 colores","Sí","Sí","Sí","No"],
+          ["Traducir y Buscar nativo","Sí","Sí","Sí","No"],
           ["Tarjetas de citas para redes","Sí","No","No","No"],
-          ["Comunidad sin spoilers","Sí","No","No","No"]
+          ["Comunidad sin spoilers","Sí","No","No","No"],
+          ["Fuentes personalizadas (.ttf/.otf)","Sí","Sí","Sí","No"],
+          ["Sin anuncios / Sin suscripción","Sí","Sí","Sí","No"]
         ],
         bt:"¿Listo para mejorar cómo lees y escuchas?",
         bd:"Empieza gratis en Android. Desbloquea Pagiro Pro una sola vez y es tuyo para siempre.",
@@ -441,6 +564,51 @@
       }
     };
 
+    const freeRows = {
+      en: [
+        ["Price","€0 Free","€0 Free","€0 Free","€0 Free"],
+        ["Ads in free version","No ads","No ads","Yes (ads)","Limited"],
+        ["EPUB / PDF / TXT reading","Yes","Yes","Yes","Limited"],
+        ["Continuous vertical reading","Yes","Yes","Yes","No"],
+        ["ReadEra-style page & % footer","Yes","Yes","Yes","No"],
+        ["Foreground TTS listening","Yes","No (Pro only)","Basic","Very limited"],
+        ["Metadata edits","3 free","App-only","No","No"],
+        ["Quotes & highlights","Up to 10 / book","Basic","Basic","No"],
+        ["Social quote cards","Yes","No","No","No"],
+        ["Zero-spoiler community","Yes","No","No","No"],
+        ["Grid / List & Authors / Series","Yes","Yes","Yes","No"]
+      ],
+      es: [
+        ["Precio","€0 Gratis","€0 Gratis","€0 Gratis","€0 Gratis"],
+        ["Anuncios en versión gratis","Sin anuncios","Sin anuncios","Sí (anuncios)","Limitado"],
+        ["Lectura EPUB / PDF / TXT","Sí","Sí","Sí","Limitado"],
+        ["Lectura vertical continua","Sí","Sí","Sí","No"],
+        ["Pie página y % estilo ReadEra","Sí","Sí","Sí","No"],
+        ["TTS en primer plano","Sí","No (solo Pro)","Básico","Muy limitado"],
+        ["Edición de metadatos","3 gratis","Solo en app","No","No"],
+        ["Citas y subrayados","Hasta 10 / libro","Básico","Básico","No"],
+        ["Tarjetas de citas para redes","Sí","No","No","No"],
+        ["Comunidad sin spoilers","Sí","No","No","No"],
+        ["Grid / Lista y Autores / Series","Sí","Sí","Sí","No"]
+      ]
+    };
+    let compareMode = 'free';
+
+    function renderComparison(code) {
+      const t = data[code] || data.en;
+      const isFree = compareMode === 'free';
+      document.getElementById('cmpBtnFree').classList.toggle('active', isFree);
+      document.getElementById('cmpBtnPro').classList.toggle('active', !isFree);
+      document.getElementById('cmpBtnFree').textContent = code === 'es' ? 'Gratis (Free)' : (code === 'it' ? 'Gratis (Free)' : 'Free');
+      document.getElementById('cmpBtnPro').textContent = code === 'es' ? 'Pro (Pago único)' : (code === 'it' ? 'Pro (Unico)' : 'Pro (One-time)');
+      document.getElementById('thPagiro').textContent = isFree ? 'Pagiro Free' : 'Pagiro Pro';
+      document.getElementById('thReadEra').textContent = isFree ? 'ReadEra Free' : 'ReadEra Premium';
+      document.getElementById('thMoon').textContent = isFree ? 'Moon+ Free' : 'Moon+ Reader Pro';
+      document.getElementById('thSpeech').textContent = isFree ? 'Speechify Free' : 'Speechify';
+      const rows = isFree ? (freeRows[code] || freeRows.en) : t.rows;
+      document.getElementById('cmpBody').innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td class="ok">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('');
+    }
+
     const sel = document.getElementById('langSelect');
     function applyLang(code) {
       const t = data[code] || data.en;
@@ -456,17 +624,20 @@
       document.getElementById('features').innerHTML = t.cards.map(c => `<div class="card"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');
       document.getElementById('cmpTitle').textContent = t.ct;
       document.getElementById('thFeat').textContent = t.tf;
-      document.getElementById('cmpBody').innerHTML = t.rows.map(r => `<tr><td>${r[0]}</td><td class="ok">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('');
+      renderComparison(code);
       document.getElementById('bctaTitle').textContent = t.bt;
       document.getElementById('bctaDesc').textContent = t.bd;
       document.getElementById('bottomCta').textContent = t.cta;
       document.getElementById('cookieText').textContent = t.cookie;
-      document.getElementById('cookieAccept').textContent = t.acc;
-      document.getElementById('cookieReject').textContent = t.dec;
+      document.getElementById('ckPrivacyLink').textContent = t.np;
+      document.getElementById('btn-site-notice-accept').textContent = '✓ ' + t.acc;
+      document.getElementById('btn-site-notice-decline').textContent = t.dec;
       document.getElementById('footMail').href = `mailto:fabian@fabianbata.it?subject=${encodeURIComponent(t.subj)}`;
       localStorage.setItem('pagiro_lang', code);
     }
 
+    document.getElementById('cmpBtnFree').addEventListener('click', () => { compareMode = 'free'; renderComparison(sel.value); trackEvent('toggle_compare_mode', { mode: 'free', lang: sel.value }); });
+    document.getElementById('cmpBtnPro').addEventListener('click', () => { compareMode = 'pro'; renderComparison(sel.value); trackEvent('toggle_compare_mode', { mode: 'pro', lang: sel.value }); });
     document.getElementById('heroCta').addEventListener('click', () => trackEvent('click_play_hero', { lang: sel.value }));
     document.getElementById('bottomCta').addEventListener('click', () => trackEvent('click_play_bottom', { lang: sel.value }));
     document.getElementById('footMail').addEventListener('click', () => trackEvent('click_contact_email', { lang: sel.value }));
@@ -481,22 +652,59 @@
       trackEvent('change_language', { lang: sel.value });
     });
 
-    // Consent-gated GTM cookie banner (GDPR / Consent Mode v2)
-    const consent = localStorage.getItem('pagiro_cookie_consent');
-    if (consent === 'granted') {
-      initGaIfAllowed();
-    } else if (!consent) {
-      document.getElementById('cookieBanner').style.display = 'flex';
+    // Consent-gated GTM + Consent Mode v2 (cookie_consent_v2 + 180-day reprompt)
+    const CONSENT_KEY = 'cookie_consent_v2';
+    const REPROMPT_KEY = 'cookie_reprompt_date';
+    const REPROMPT_MS = 180 * 86400000;
+    const noticePanel = document.getElementById('site-notice-panel');
+    const reopenBtn = document.getElementById('site-pref-toggle');
+    const modal = document.getElementById('site-privacy-dialog');
+    const anaToggle = document.getElementById('pref-analytics-toggle');
+    const mktToggle = document.getElementById('pref-marketing-toggle');
+
+    function applyConsentPrefs(prefs) {
+      localStorage.setItem(CONSENT_KEY, JSON.stringify(prefs));
+      localStorage.setItem(REPROMPT_KEY, String(Date.now()));
+      noticePanel.style.display = 'none';
+      modal.style.display = 'none';
+      reopenBtn.style.display = 'flex';
+      gtag('consent', 'update', {
+        analytics_storage: prefs.analytics ? 'granted' : 'denied',
+        ad_storage: prefs.marketing ? 'granted' : 'denied',
+        ad_user_data: prefs.marketing ? 'granted' : 'denied',
+        ad_personalization: prefs.marketing ? 'granted' : 'denied'
+      });
+      if (prefs.analytics || prefs.marketing) {
+        initGaIfAllowed();
+      }
     }
-    document.getElementById('cookieAccept').addEventListener('click', () => {
-      localStorage.setItem('pagiro_cookie_consent', 'granted');
-      document.getElementById('cookieBanner').style.display = 'none';
-      initGaIfAllowed();
-    });
-    document.getElementById('cookieReject').addEventListener('click', () => {
-      localStorage.setItem('pagiro_cookie_consent', 'denied');
-      document.getElementById('cookieBanner').style.display = 'none';
-    });
+
+    const rawConsent = localStorage.getItem(CONSENT_KEY);
+    const lastPrompt = Number(localStorage.getItem(REPROMPT_KEY) || 0);
+    const expired = !lastPrompt || (Date.now() - lastPrompt) > REPROMPT_MS;
+    if (rawConsent && !expired) {
+      try {
+        const p = JSON.parse(rawConsent);
+        anaToggle.checked = !!p.analytics;
+        mktToggle.checked = !!p.marketing;
+        reopenBtn.style.display = 'flex';
+        if (p.analytics || p.marketing) initGaIfAllowed();
+      } catch (e) {
+        noticePanel.style.display = 'block';
+      }
+    } else {
+      noticePanel.style.display = 'block';
+    }
+
+    document.getElementById('btn-site-notice-accept').addEventListener('click', () => applyConsentPrefs({ necessary: true, analytics: true, marketing: true }));
+    document.getElementById('btn-site-notice-decline').addEventListener('click', () => applyConsentPrefs({ necessary: true, analytics: false, marketing: false }));
+    document.getElementById('btn-site-notice-x').addEventListener('click', () => applyConsentPrefs({ necessary: true, analytics: false, marketing: false }));
+    document.getElementById('btn-site-notice-prefs').addEventListener('click', () => { noticePanel.style.display = 'none'; modal.style.display = 'flex'; });
+    reopenBtn.addEventListener('click', () => { modal.style.display = 'flex'; });
+    document.getElementById('btn-privacy-dialog-close').addEventListener('click', () => { modal.style.display = 'none'; reopenBtn.style.display = 'flex'; });
+    modal.addEventListener('click', (e) => { if (e.target === modal) { modal.style.display = 'none'; reopenBtn.style.display = 'flex'; } });
+    document.getElementById('btn-save-privacy-prefs').addEventListener('click', () => applyConsentPrefs({ necessary: true, analytics: anaToggle.checked, marketing: mktToggle.checked }));
+    document.getElementById('btn-reject-privacy-prefs').addEventListener('click', () => applyConsentPrefs({ necessary: true, analytics: false, marketing: false }));
   </script>
 </body>
 </html>
