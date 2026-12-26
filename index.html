@@ -1,48 +1,112 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pagiro — Privacy Policy / Política de Privacidad</title>
+  <title>Pagiro — Lector de Ebooks y Audiolibro TTS Offline para Android</title>
+  <meta name="description" content="Lee EPUB, PDF y TXT o escúchalos como audiolibro con voz TTS offline. Voz automática por idioma, diccionario de pronunciación, tarjetas de citas y comunidad sin spoilers." />
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 760px; margin: 0 auto; padding: 32px 20px; background: #14171B; color: #F4F6F8; line-height: 1.6; }
-    h1, h2 { color: #5AA2D6; }
-    a { color: #5AA2D6; }
-    hr { border: 0; border-top: 1px solid #38424B; margin: 36px 0; }
-    .muted { color: #9AA7B4; font-size: 0.92rem; }
+    :root { --bg:#14171B; --surface:#1D2126; --elev:#2C3036; --line:#38424B; --blue:#2B5A98; --cyan:#5AA2D6; --text:#F4F6F8; --muted:#9AA7B4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 64px; }
+    header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    .brand { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.04em; color: var(--text); }
+    .brand span { color: var(--cyan); }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 0.95rem; }
+    nav a:hover { color: var(--cyan); }
+    .hero { text-align: center; padding: 56px 10px 44px; }
+    .badge { display: inline-block; background: #142851; color: var(--cyan); padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; margin-bottom: 18px; }
+    h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.15; margin: 0 0 16px; }
+    .lead { color: var(--muted); font-size: 1.12rem; max-width: 650px; margin: 0 auto 28px; }
+    .cta { display: inline-block; background: var(--blue); color: #fff; text-decoration: none; padding: 14px 28px; border-radius: 12px; font-weight: 700; font-size: 1rem; }
+    .cta:hover { background: #3B7ABB; }
+    .cta-sub { display: block; color: var(--muted); font-size: 0.85rem; margin-top: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 32px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+    .card h3 { margin: 0 0 8px; color: var(--cyan); font-size: 1.05rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    h2 { margin-top: 52px; font-size: 1.6rem; text-align: center; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; background: var(--surface); border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+    th, td { padding: 13px 16px; border-bottom: 1px solid var(--line); text-align: left; font-size: 0.95rem; }
+    th { background: #142851; color: var(--text); }
+    tr:last-child td { border-bottom: 0; }
+    .ok { color: #5AA2D6; font-weight: 700; }
+    footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    footer a { color: var(--cyan); text-decoration: none; }
   </style>
 </head>
 <body>
-  <h1>Pagiro — Privacy Policy</h1>
-  <p class="muted">Last updated: December 2026 • Package: app.pagiro.reader</p>
-  <p>Pagiro is a local-first ebook reader and offline Text-to-Speech (TTS) listener. Your ebooks stay on your device and are never uploaded to our servers.</p>
-  <h2>1. Data We Process</h2>
-  <ul>
-    <li><strong>Local files:</strong> EPUB, PDF, and TXT files you pick via Android's Storage Access Framework remain strictly on your device.</li>
-    <li><strong>Optional Google Sign-In:</strong> Only if you choose to sign in, we process your email address to associate your Pagiro Pro license and optional newsletter preference.</li>
-    <li><strong>Purchases:</strong> Payments are processed directly by Google Play Billing. We store only the verification token and order ID required to confirm your Pagiro Pro entitlement.</li>
-    <li><strong>Community (optional):</strong> Text-only comments and recommendations you voluntarily post are visible to other users. You can report content or block users inside the app.</li>
-  </ul>
-  <h2>2. Account Deletion</h2>
-  <p>You can delete your account and associated data directly inside the app via <strong>Settings → Delete account &amp; data</strong>, or by contacting our support email below.</p>
-  <h2>3. Contact</h2>
-  <p>Email: <a href="mailto:fabian@fabianbata.it">fabian@fabianbata.it</a></p>
+  <div class="wrap">
+    <header>
+      <div class="brand">Pag<span>iro</span></div>
+      <nav>
+        <a href="#funciones">Funciones</a>
+        <a href="#comparativa">vs ReadEra</a>
+        <a href="privacy.html">Privacidad</a>
+      </nav>
+    </header>
 
-  <hr />
+    <section class="hero">
+      <div class="badge">EPUB • PDF • TXT • 100% Offline</div>
+      <h1>Lee tus libros o escúchalos<br/>como un audiolibro real.</h1>
+      <p class="lead">Pagiro es el lector local y reproductor TTS offline para Android. Sin anuncios, sin suscripciones mensuales y con funciones diseñadas para lectores exigentes.</p>
+      <a class="cta" href="https://play.google.com/store/apps/details?id=app.pagiro.reader">Próximamente en Google Play</a>
+      <span class="cta-sub">Pago único opcional Pagiro Pro • €5.99 – €6.99</span>
+    </section>
 
-  <h1>Pagiro — Política de Privacidad</h1>
-  <p class="muted">Última actualización: diciembre de 2026 • Paquete: app.pagiro.reader</p>
-  <p>Pagiro es un lector de ebooks local con voz offline (TTS). Tus libros permanecen en tu dispositivo y nunca se suben a nuestros servidores.</p>
-  <h2>1. Datos que tratamos</h2>
-  <ul>
-    <li><strong>Archivos locales:</strong> Los archivos EPUB, PDF y TXT que abres mediante el selector de Android permanecen exclusivamente en tu teléfono.</li>
-    <li><strong>Inicio de sesión opcional con Google:</strong> Solo si decides iniciar sesión, usamos tu correo para vincular tu licencia Pagiro Pro y, si lo marcas, enviarte novedades.</li>
-    <li><strong>Compras:</strong> Los pagos se procesan mediante Google Play Billing. Solo guardamos el token de verificación y el ID de pedido necesarios para validar tu licencia Pagiro Pro.</li>
-    <li><strong>Comunidad (opcional):</strong> Los comentarios y listas de texto que publiques voluntariamente serán visibles para otros usuarios. Puedes reportar contenido o bloquear usuarios dentro de la app.</li>
-  </ul>
-  <h2>2. Eliminación de cuenta</h2>
-  <p>Puedes eliminar tu cuenta y datos asociados directamente desde la app en <strong>Ajustes → Eliminar cuenta y datos</strong>, o escribiendo al correo de soporte.</p>
-  <h2>3. Contacto</h2>
-  <p>Correo: <a href="mailto:fabian@fabianbata.it">fabian@fabianbata.it</a></p>
+    <section id="funciones" class="grid">
+      <div class="card">
+        <h3>Voz automática por idioma</h3>
+        <p>Detecta el idioma de cada EPUB y cambia la voz TTS automáticamente. Ideal si lees en varios idiomas.</p>
+      </div>
+      <div class="card">
+        <h3>Modo Audiolibro completo</h3>
+        <p>Velocidad, tono, temporizador de apagado, controles Bluetooth para el coche y diccionario de pronunciación.</p>
+      </div>
+      <div class="card">
+        <h3>Lectura vertical continua</h3>
+        <p>Los capítulos se cargan automáticamente sin botones, con indicador discreto de página y % estilo ReadEra.</p>
+      </div>
+      <div class="card">
+        <h3>Editor real de metadatos</h3>
+        <p>Edita título, autor, serie e incrusta la portada directamente dentro del archivo EPUB o PDF.</p>
+      </div>
+      <div class="card">
+        <h3>Citas y tarjetas sociales</h3>
+        <p>Elige la frase exacta, añade notas personales, traduce o comparte tarjetas elegantes listas para redes.</p>
+      </div>
+      <div class="card">
+        <h3>Comunidad Cero Spoilers</h3>
+        <p>Listas por categoría y debates filtrados por tu capítulo actual. Nunca te arruines un giro.</p>
+      </div>
+    </section>
+
+    <section id="comparativa">
+      <h2>¿Por qué Pagiro?</h2>
+      <table>
+        <thead>
+          <tr><th>Función</th><th>Pagiro Pro</th><th>ReadEra Premium</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Precio (pago único)</td><td class="ok">€5.99 – €6.99</td><td>$10.49 – $14.99</td></tr>
+          <tr><td>TTS en segundo plano offline</td><td class="ok">Sí</td><td>Sí</td></tr>
+          <tr><td>Diccionario de pronunciación</td><td class="ok">Sí</td><td>No</td></tr>
+          <tr><td>Voz automática por idioma</td><td class="ok">Sí</td><td>Limitado</td></tr>
+          <tr><td>Incrustar portada/metadatos</td><td class="ok">Sí</td><td>Solo en app</td></tr>
+          <tr><td>Tarjetas de citas para redes</td><td class="ok">Sí</td><td>No</td></tr>
+          <tr><td>Comunidad sin spoilers</td><td class="ok">Sí</td><td>No</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      <div>© 2026 Pagiro • Fabian Antonio Bata Barrios</div>
+      <div>
+        <a href="privacy.html">Política de Privacidad</a> ·
+        <a href="mailto:fabian@fabianbata.it">fabian@fabianbata.it</a>
+      </div>
+    </footer>
+  </div>
 </body>
 </html>
