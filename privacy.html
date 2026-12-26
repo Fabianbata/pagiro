@@ -3,46 +3,257 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pagiro — Privacy Policy / Política de Privacidad</title>
+  <title>Pagiro — Privacy Policy</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 760px; margin: 0 auto; padding: 32px 20px; background: #14171B; color: #F4F6F8; line-height: 1.6; }
-    h1, h2 { color: #5AA2D6; }
-    a { color: #5AA2D6; }
-    hr { border: 0; border-top: 1px solid #38424B; margin: 36px 0; }
-    .muted { color: #9AA7B4; font-size: 0.92rem; }
+    :root { --bg:#14171B; --surface:#1D2126; --line:#38424B; --blue:#2B5A98; --cyan:#5AA2D6; --text:#F4F6F8; --muted:#9AA7B4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 28px 20px 60px; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .brand { font-size: 1.25rem; font-weight: 800; color: var(--text); text-decoration: none; }
+    .brand span { color: var(--cyan); }
+    .controls { display: flex; align-items: center; gap: 12px; }
+    select { background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 0.9rem; }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1 { color: var(--cyan); margin: 28px 0 6px; font-size: 1.9rem; }
+    h2 { color: var(--cyan); margin: 26px 0 8px; font-size: 1.15rem; }
+    .muted { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 24px; margin-top: 18px; }
+    footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
   </style>
 </head>
 <body>
-  <h1>Pagiro — Privacy Policy</h1>
-  <p class="muted">Last updated: December 2026 • Package: app.pagiro.reader</p>
-  <p>Pagiro is a local-first ebook reader and offline Text-to-Speech (TTS) listener. Your ebooks stay on your device and are never uploaded to our servers.</p>
-  <h2>1. Data We Process</h2>
-  <ul>
-    <li><strong>Local files:</strong> EPUB, PDF, and TXT files you pick via Android's Storage Access Framework remain strictly on your device.</li>
-    <li><strong>Optional Google Sign-In:</strong> Only if you choose to sign in, we process your email address to associate your Pagiro Pro license and optional newsletter preference.</li>
-    <li><strong>Purchases:</strong> Payments are processed directly by Google Play Billing. We store only the verification token and order ID required to confirm your Pagiro Pro entitlement.</li>
-    <li><strong>Community (optional):</strong> Text-only comments and recommendations you voluntarily post are visible to other users. You can report content or block users inside the app.</li>
-  </ul>
-  <h2>2. Account Deletion</h2>
-  <p>You can delete your account and associated data directly inside the app via <strong>Settings → Delete account &amp; data</strong>, or by contacting our support email below.</p>
-  <h2>3. Contact</h2>
-  <p>Email: <a href="mailto:fabian@fabianbata.it">fabian@fabianbata.it</a></p>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html">Pag<span>iro</span></a>
+      <div class="controls">
+        <a href="index.html" id="navHome">Home</a>
+        <select id="langSelect" aria-label="Language">
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="it">Italiano</option>
+          <option value="pt">Português</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="ru">Русский</option>
+          <option value="zh">中文</option>
+        </select>
+      </div>
+    </header>
 
-  <hr />
+    <div class="card">
+      <h1 id="title"></h1>
+      <p class="muted" id="meta"></p>
+      <p id="intro"></p>
+      <h2 id="h1"></h2>
+      <ul id="list1"></ul>
+      <h2 id="h2"></h2>
+      <p id="del"></p>
+      <h2 id="h3"></h2>
+      <p><span id="emailLabel"></span> <a id="emailLink" href="mailto:fabian@fabianbata.it?subject=Pagiro%20Support">fabian@fabianbata.it</a></p>
+    </div>
 
-  <h1>Pagiro — Política de Privacidad</h1>
-  <p class="muted">Última actualización: diciembre de 2026 • Paquete: app.pagiro.reader</p>
-  <p>Pagiro es un lector de ebooks local con voz offline (TTS). Tus libros permanecen en tu dispositivo y nunca se suben a nuestros servidores.</p>
-  <h2>1. Datos que tratamos</h2>
-  <ul>
-    <li><strong>Archivos locales:</strong> Los archivos EPUB, PDF y TXT que abres mediante el selector de Android permanecen exclusivamente en tu teléfono.</li>
-    <li><strong>Inicio de sesión opcional con Google:</strong> Solo si decides iniciar sesión, usamos tu correo para vincular tu licencia Pagiro Pro y, si lo marcas, enviarte novedades.</li>
-    <li><strong>Compras:</strong> Los pagos se procesan mediante Google Play Billing. Solo guardamos el token de verificación y el ID de pedido necesarios para validar tu licencia Pagiro Pro.</li>
-    <li><strong>Comunidad (opcional):</strong> Los comentarios y listas de texto que publiques voluntariamente serán visibles para otros usuarios. Puedes reportar contenido o bloquear usuarios dentro de la app.</li>
-  </ul>
-  <h2>2. Eliminación de cuenta</h2>
-  <p>Puedes eliminar tu cuenta y datos asociados directamente desde la app en <strong>Ajustes → Eliminar cuenta y datos</strong>, o escribiendo al correo de soporte.</p>
-  <h2>3. Contacto</h2>
-  <p>Correo: <a href="mailto:fabian@fabianbata.it">fabian@fabianbata.it</a></p>
+    <footer>
+      <span>© 2026 Pagiro • app.pagiro.reader</span>
+      <a id="footerHome" href="index.html">Back to Pagiro</a>
+    </footer>
+  </div>
+
+  <script>
+    const i18n = {
+      en: {
+        home:"Home", back:"Back to Pagiro", title:"Privacy Policy",
+        meta:"Last updated: December 2026 • Package: app.pagiro.reader",
+        intro:"Pagiro is a local-first ebook reader and offline Text-to-Speech (TTS) listener. Your ebooks stay on your device and are never uploaded to our servers.",
+        h1:"1. Data We Process",
+        l1:[
+          "<strong>Local files:</strong> EPUB, PDF, and TXT files remain strictly on your device.",
+          "<strong>Optional Google Sign-In:</strong> Only if you sign in, we process your email to link your Pagiro Pro license and optional newsletter preference.",
+          "<strong>Purchases:</strong> Processed by Google Play Billing. We store only the verification token and order ID required to confirm your entitlement.",
+          "<strong>Analytics & Crash Reports:</strong> Anonymous usage and crash diagnostics via Firebase (GA4 & Crashlytics) to improve stability.",
+          "<strong>Community (optional):</strong> Text-only comments and recommendations you voluntarily post are visible to other users. You can report content or block users inside the app."
+        ],
+        h2:"2. Account Deletion",
+        del:"You can delete your account and data directly inside the app via <strong>Settings → Delete account &amp; data</strong>, or by emailing us below.",
+        h3:"3. Contact", emailLabel:"Email:", subject:"[Pagiro] Support & Privacy Request"
+      },
+      es: {
+        home:"Inicio", back:"Volver a Pagiro", title:"Política de Privacidad",
+        meta:"Última actualización: diciembre de 2026 • Paquete: app.pagiro.reader",
+        intro:"Pagiro es un lector local de ebooks y audiolibro TTS offline. Tus archivos permanecen en tu dispositivo y nunca se suben a nuestros servidores.",
+        h1:"1. Datos que tratamos",
+        l1:[
+          "<strong>Archivos locales:</strong> Tus EPUB, PDF y TXT permanecen exclusivamente en tu teléfono.",
+          "<strong>Inicio de sesión opcional con Google:</strong> Solo si inicias sesión, usamos tu correo para vincular tu licencia Pagiro Pro y, si lo aceptas, novedades.",
+          "<strong>Compras:</strong> Procesadas por Google Play Billing. Solo guardamos el token de verificación y el ID de pedido necesarios para validar tu licencia.",
+          "<strong>Analítica y fallos:</strong> Métricas anónimas de uso y errores con Firebase (GA4 y Crashlytics) para mejorar la app.",
+          "<strong>Comunidad (opcional):</strong> Los comentarios y listas de texto que publiques serán visibles para otros usuarios. Puedes reportar o bloquear usuarios dentro de la app."
+        ],
+        h2:"2. Eliminación de cuenta",
+        del:"Puedes eliminar tu cuenta y datos desde <strong>Ajustes → Eliminar cuenta y datos</strong>, o escribiéndonos al correo de soporte.",
+        h3:"3. Contacto", emailLabel:"Correo:", subject:"[Pagiro] Consulta de soporte / privacidad"
+      },
+      it: {
+        home:"Home", back:"Torna a Pagiro", title:"Informativa sulla Privacy",
+        meta:"Ultimo aggiornamento: dicembre 2026 • Pacchetto: app.pagiro.reader",
+        intro:"Pagiro è un lettore ebook locale e riproduttore TTS offline. I tuoi libri restano sul tuo dispositivo e non vengono mai caricati sui nostri server.",
+        h1:"1. Dati trattati",
+        l1:[
+          "<strong>File locali:</strong> I file EPUB, PDF e TXT restano esclusivamente sul tuo telefono.",
+          "<strong>Accesso Google opzionale:</strong> Solo se accedi, usiamo la tua email per collegare la licenza Pagiro Pro e la preferenza newsletter.",
+          "<strong>Acquisti:</strong> Gestiti da Google Play Billing. Salviamo solo il token di verifica e l'ID ordine per confermare la licenza.",
+          "<strong>Analisi e crash:</strong> Diagnostica anonima tramite Firebase (GA4 e Crashlytics) per migliorare la stabilità.",
+          "<strong>Community (opzionale):</strong> Commenti e liste pubblicati volontariamente sono visibili agli altri utenti. Puoi segnalare o bloccare utenti nell'app."
+        ],
+        h2:"2. Eliminazione account",
+        del:"Puoi eliminare account e dati direttamente da <strong>Impostazioni → Elimina account e dati</strong>, oppure via email.",
+        h3:"3. Contatti", emailLabel:"Email:", subject:"[Pagiro] Supporto e Privacy"
+      },
+      pt: {
+        home:"Início", back:"Voltar ao Pagiro", title:"Política de Privacidade",
+        meta:"Última atualização: dezembro de 2026 • Pacote: app.pagiro.reader",
+        intro:"O Pagiro é um leitor local de ebooks e áudio TTS offline. Seus livros ficam no seu dispositivo e nunca são enviados para nossos servidores.",
+        h1:"1. Dados tratados",
+        l1:[
+          "<strong>Arquivos locais:</strong> EPUB, PDF e TXT permanecem exclusivamente no seu aparelho.",
+          "<strong>Login opcional com Google:</strong> Somente se você entrar, usamos seu e-mail para vincular sua licença Pagiro Pro.",
+          "<strong>Compras:</strong> Processadas pelo Google Play Billing. Armazenamos apenas o token de verificação e ID do pedido.",
+          "<strong>Análises e falhas:</strong> Diagnóstico anônimo via Firebase (GA4 e Crashlytics).",
+          "<strong>Comunidade (opcional):</strong> Comentários e listas publicados voluntariamente ficam visíveis aos outros usuários, com opção de denunciar ou bloquear."
+        ],
+        h2:"2. Exclusão de conta",
+        del:"Você pode excluir sua conta em <strong>Ajustes → Excluir conta e dados</strong> ou enviando um e-mail abaixo.",
+        h3:"3. Contato", emailLabel:"E-mail:", subject:"[Pagiro] Suporte e Privacidade"
+      },
+      fr: {
+        home:"Accueil", back:"Retour à Pagiro", title:"Politique de confidentialité",
+        meta:"Dernière mise à jour : décembre 2026 • Paquet : app.pagiro.reader",
+        intro:"Pagiro est un lecteur d'ebooks local avec synthèse vocale TTS hors ligne. Vos fichiers restent sur votre appareil.",
+        h1:"1. Données traitées",
+        l1:[
+          "<strong>Fichiers locaux :</strong> Vos EPUB, PDF et TXT restent uniquement sur votre téléphone.",
+          "<strong>Connexion Google facultative :</strong> Utilisée uniquement pour lier votre licence Pagiro Pro.",
+          "<strong>Achats :</strong> Gérés par Google Play Billing (jeton de vérification et ID de commande uniquement).",
+          "<strong>Statistiques et crashs :</strong> Données anonymes via Firebase (GA4 & Crashlytics).",
+          "<strong>Communauté (facultatif) :</strong> Commentaires et listes publics avec fonctions signaler/bloquer intégrées."
+        ],
+        h2:"2. Suppression du compte",
+        del:"Supprimez votre compte via <strong>Paramètres → Supprimer le compte et les données</strong> ou par e-mail.",
+        h3:"3. Contact", emailLabel:"E-mail :", subject:"[Pagiro] Support et Confidentialité"
+      },
+      de: {
+        home:"Start", back:"Zurück zu Pagiro", title:"Datenschutzerklärung",
+        meta:"Stand: Dezember 2026 • Paket: app.pagiro.reader",
+        intro:"Pagiro ist ein lokaler E-Book-Reader mit Offline-TTS. Deine Bücher bleiben auf deinem Gerät.",
+        h1:"1. Verarbeitete Daten",
+        l1:[
+          "<strong>Lokale Dateien:</strong> EPUB, PDF und TXT verbleiben auf deinem Smartphone.",
+          "<strong>Optionaler Google-Login:</strong> Nur zur Verknüpfung deiner Pagiro Pro-Lizenz.",
+          "<strong>Käufe:</strong> Abgewickelt über Google Play Billing (nur Verifizierungstoken und Bestell-ID).",
+          "<strong>Analyse & Abstürze:</strong> Anonyme Diagnose über Firebase (GA4 & Crashlytics).",
+          "<strong>Community (optional):</strong> Öffentliche Textbeiträge mit Melden- und Blockieren-Funktion."
+        ],
+        h2:"2. Konto löschen",
+        del:"Du kannst dein Konto direkt unter <strong>Einstellungen → Konto &amp; Daten löschen</strong> entfernen.",
+        h3:"3. Kontakt", emailLabel:"E-Mail:", subject:"[Pagiro] Support & Datenschutz"
+      },
+      ja: {
+        home:"ホーム", back:"Pagiroに戻る", title:"プライバシーポリシー",
+        meta:"最終更新: 2026年12月 • パッケージ: app.pagiro.reader",
+        intro:"PagiroはオフラインTTS対応のローカル電子書籍リーダーです。書籍ファイルは端末内に保存され、サーバーへ送信されません。",
+        h1:"1. 処理するデータ",
+        l1:[
+          "<strong>ローカルファイル:</strong> EPUB・PDF・TXTは端末内のみに保存されます。",
+          "<strong>Googleログイン（任意）:</strong> Pagiro Proライセンス連携のみに使用します。",
+          "<strong>購入情報:</strong> Google Play Billingで処理し、検証トークンと注文IDのみ保持します。",
+          "<strong>分析とクラッシュ:</strong> Firebase (GA4 / Crashlytics) による匿名診断。",
+          "<strong>コミュニティ（任意）:</strong> 投稿は公開され、通報・ブロック機能を備えています。"
+        ],
+        h2:"2. アカウント削除",
+        del:"アプリ内の<strong>設定 → アカウントとデータを削除</strong>または下記メールから削除できます。",
+        h3:"3. お問い合わせ", emailLabel:"メール:", subject:"[Pagiro] サポート・プライバシー"
+      },
+      ko: {
+        home:"홈", back:"Pagiro로 돌아가기", title:"개인정보 처리방침",
+        meta:"최종 업데이트: 2026년 12월 • 패키지: app.pagiro.reader",
+        intro:"Pagiro는 오프라인 TTS를 지원하는 로컬 전자책 리더입니다. 책 파일은 기기 밖으로 전송되지 않습니다.",
+        h1:"1. 처리하는 데이터",
+        l1:[
+          "<strong>로컬 파일:</strong> EPUB, PDF, TXT 파일은 기기에만 저장됩니다.",
+          "<strong>선택적 Google 로그인:</strong> Pagiro Pro 라이선스 연결에만 사용됩니다.",
+          "<strong>결제:</strong> Google Play Billing으로 처리되며 검증 토큰과 주문 ID만 저장합니다.",
+          "<strong>분석 및 오류:</strong> Firebase (GA4, Crashlytics) 익명 진단.",
+          "<strong>커뮤니티(선택):</strong> 신고 및 차단 기능이 제공됩니다."
+        ],
+        h2:"2. 계정 삭제",
+        del:"앱 내 <strong>설정 → 계정 및 데이터 삭제</strong> 또는 아래 이메일로 요청할 수 있습니다.",
+        h3:"3. 문의", emailLabel:"이메일:", subject:"[Pagiro] 지원 및 개인정보 문의"
+      },
+      ru: {
+        home:"Главная", back:"Назад в Pagiro", title:"Политика конфиденциальности",
+        meta:"Обновлено: декабрь 2026 • Пакет: app.pagiro.reader",
+        intro:"Pagiro — локальная читалка и офлайн TTS-плеер. Ваши книги остаются на устройстве и не загружаются на сервер.",
+        h1:"1. Какие данные мы обрабатываем",
+        l1:[
+          "<strong>Локальные файлы:</strong> EPUB, PDF и TXT хранятся только на вашем телефоне.",
+          "<strong>Вход через Google (по желанию):</strong> Только для привязки лицензии Pagiro Pro.",
+          "<strong>Покупки:</strong> Через Google Play Billing (храним только токен проверки и ID заказа).",
+          "<strong>Аналитика и сбои:</strong> Анонимная диагностика Firebase (GA4 и Crashlytics).",
+          "<strong>Сообщество (по желанию):</strong> Есть функции жалобы и блокировки пользователей."
+        ],
+        h2:"2. Удаление аккаунта",
+        del:"Вы можете удалить аккаунт в <strong>Настройки → Удалить аккаунт и данные</strong> или по почте ниже.",
+        h3:"3. Контакты", emailLabel:"Почта:", subject:"[Pagiro] Поддержка и конфиденциальность"
+      },
+      zh: {
+        home:"首页", back:"返回 Pagiro", title:"隐私政策",
+        meta:"最后更新：2026年12月 • 包名：app.pagiro.reader",
+        intro:"Pagiro 是一款本地电子书阅读器与离线 TTS 听书应用。您的电子书仅保存在设备上，绝不会上传至服务器。",
+        h1:"1. 我们处理的数据",
+        l1:[
+          "<strong>本地文件：</strong> EPUB、PDF 和 TXT 仅保存在您的设备中。",
+          "<strong>可选 Google 登录：</strong> 仅用于绑定您的 Pagiro Pro 授权。",
+          "<strong>购买信息：</strong> 由 Google Play Billing 处理，仅保存验证令牌与订单号。",
+          "<strong>分析与崩溃报告：</strong> 通过 Firebase (GA4 与 Crashlytics) 收集匿名诊断信息。",
+          "<strong>社区（可选）：</strong> 支持举报内容与屏蔽用户。"
+        ],
+        h2:"2. 删除账号",
+        del:"您可在应用内 <strong>设置 → 删除账号与数据</strong> 或通过下方邮箱申请删除。",
+        h3:"3. 联系我们", emailLabel:"邮箱：", subject:"[Pagiro] 支持与隐私咨询"
+      }
+    };
+
+    const sel = document.getElementById('langSelect');
+    function applyLang(code) {
+      const t = i18n[code] || i18n.en;
+      document.documentElement.lang = code;
+      document.getElementById('navHome').textContent = t.home;
+      document.getElementById('footerHome').textContent = t.back;
+      document.getElementById('title').textContent = t.title;
+      document.getElementById('meta').textContent = t.meta;
+      document.getElementById('intro').textContent = t.intro;
+      document.getElementById('h1').textContent = t.h1;
+      document.getElementById('list1').innerHTML = t.l1.map(x => `<li>${x}</li>`).join('');
+      document.getElementById('h2').textContent = t.h2;
+      document.getElementById('del').innerHTML = t.del;
+      document.getElementById('h3').textContent = t.h3;
+      document.getElementById('emailLabel').textContent = t.emailLabel;
+      const mail = document.getElementById('emailLink');
+      mail.href = `mailto:fabian@fabianbata.it?subject=${encodeURIComponent(t.subject)}`;
+      localStorage.setItem('pagiro_lang', code);
+    }
+
+    const saved = localStorage.getItem('pagiro_lang');
+    const browser = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    const initial = i18n[saved] ? saved : (i18n[browser] ? browser : 'en');
+    sel.value = initial;
+    applyLang(initial);
+    sel.addEventListener('change', () => applyLang(sel.value));
+  </script>
 </body>
 </html>
