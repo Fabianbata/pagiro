@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pagiro — Leitor de Ebooks e Audiolivro TTS Offline</title>
+  <link rel="icon" type="image/png" href="../icon.png?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="canonical" href="https://fabianbata.github.io/pagiro/pt/" />
+  <link rel="alternate" hreflang="en" href="https://fabianbata.github.io/pagiro/en/" />
+  <link rel="alternate" hreflang="es" href="https://fabianbata.github.io/pagiro/es/" />
+  <link rel="alternate" hreflang="it" href="https://fabianbata.github.io/pagiro/it/" />
+  <link rel="alternate" hreflang="pt" href="https://fabianbata.github.io/pagiro/pt/" />
+  <link rel="alternate" hreflang="fr" href="https://fabianbata.github.io/pagiro/fr/" />
+  <link rel="alternate" hreflang="de" href="https://fabianbata.github.io/pagiro/de/" />
+  <link rel="alternate" hreflang="ja" href="https://fabianbata.github.io/pagiro/ja/" />
+  <link rel="alternate" hreflang="ko" href="https://fabianbata.github.io/pagiro/ko/" />
+  <link rel="alternate" hreflang="ru" href="https://fabianbata.github.io/pagiro/ru/" />
+  <link rel="alternate" hreflang="zh" href="https://fabianbata.github.io/pagiro/zh/" />
+  <link rel="alternate" hreflang="x-default" href="https://fabianbata.github.io/pagiro/" />
+  <meta name="description" content="Leia EPUB, PDF e TXT ou ouça offline com voz automática por idioma, dicionário de pronúncia e comunidade sem spoilers." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#14171B" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Pagiro" />
+  <meta property="og:title" content="Pagiro — Leitor de Ebooks e Audiolivro TTS Offline" />
+  <meta property="og:description" content="Leia EPUB, PDF e TXT ou ouça offline com voz automática por idioma, dicionário de pronúncia e comunidade sem spoilers." />
+  <meta property="og:url" content="https://fabianbata.github.io/pagiro/pt/" />
+  <meta property="og:image" content="https://fabianbata.github.io/pagiro/og/og-pt.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pagiro — Leitor de Ebooks e Audiolivro TTS Offline" />
+  <meta name="twitter:description" content="Leia EPUB, PDF e TXT ou ouça offline com voz automática por idioma, dicionário de pronúncia e comunidade sem spoilers." />
+  <meta name="twitter:image" content="https://fabianbata.github.io/pagiro/og/og-pt.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Pagiro",
+    "operatingSystem": "Android 8.0+",
+    "applicationCategory": "BooksAndReferenceApplication",
+    "url": "https://fabianbata.github.io/pagiro/",
+    "image": "https://fabianbata.github.io/pagiro/icon.png",
+    "description": "Local-first EPUB, PDF & TXT ebook reader and offline TTS audiobook player with automatic book-language voices, pronunciation dictionary, real metadata embedding, quote cards, and zero-spoiler community.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR",
+      "description": "Free to read, optional one-time Pagiro Pro upgrade (€5.99–€6.99)"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Fabian Antonio Bata Barrios",
+      "email": "fabian@fabianbata.it"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Is Pagiro free and ad-free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Pagiro Free lets you read EPUB, PDF and TXT books completely offline with zero ads. Optional Pagiro Pro is a one-time purchase (€5.99–€6.99) that unlocks background TTS, unlimited metadata edits, unlimited quotes and pronunciation rules." } },
+      { "@type": "Question", "name": "How does offline TTS voice reading work?", "acceptedAnswer": { "@type": "Answer", "text": "Pagiro uses Android's native Text-to-Speech engine locally on your device (Google HD, Samsung TTS, SherpaTTS), requiring zero internet or cloud subscriptions." } },
+      { "@type": "Question", "name": "Does Pagiro switch TTS voices automatically for books in different languages?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Pagiro reads each EPUB's language metadata and automatically selects the best matching offline voice installed on your phone." } },
+      { "@type": "Question", "name": "How is Pagiro better than ReadEra Premium, Moon+ Reader Pro or Speechify?", "acceptedAnswer": { "@type": "Answer", "text": "Pagiro Pro is cheaper (€5.99–€6.99 one-time vs $10.49–$14.99 ReadEra Premium or ~$139/year Speechify) and adds a pronunciation dictionary, auto book-language voice switching, real EPUB/PDF cover embedding, social quote cards and a zero-spoiler community." } },
+      { "@type": "Question", "name": "What is the pronunciation dictionary?", "acceptedAnswer": { "@type": "Answer", "text": "You can add custom word replacements (for fantasy names, web novel terms or acronyms) so the TTS narrator pronounces them correctly." } },
+      { "@type": "Question", "name": "Can Pagiro edit metadata and embed covers directly inside EPUB or PDF files?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can edit title, author, series and synopsis and embed a new cover image directly into the original EPUB or PDF file." } },
+      { "@type": "Question", "name": "Are my ebooks uploaded to any server?", "acceptedAnswer": { "@type": "Answer", "text": "Never. Your EPUB, PDF and TXT files stay strictly on your Android device. Google Sign-In is optional and only used to link your Pagiro Pro license." } },
+      { "@type": "Question", "name": "Does Pagiro work with screen off and car Bluetooth controls?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, in Pagiro Pro. It uses Android MediaSession with book cover art and play/pause/skip controls on lock screen, headphones and car Bluetooth." } },
+      { "@type": "Question", "name": "Can I highlight quotes, add notes, translate words and share cards?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Pick exact sentences, choose from 5 highlight colors, add personal notes, translate or search with one tap, export to Markdown, and create social media quote cards." } },
+      { "@type": "Question", "name": "Which languages and ebook formats does Pagiro support?", "acceptedAnswer": { "@type": "Answer", "text": "Pagiro supports EPUB, PDF and TXT formats and is natively translated into 10 languages: English, Spanish, Italian, Portuguese (Brazil), French, German, Japanese, Korean, Russian and Simplified Chinese." } }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#14171B; --surface:#1D2126; --elev:#2C3036; --line:#38424B; --blue:#2B5A98; --cyan:#5AA2D6; --text:#F4F6F8; --muted:#9AA7B4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 24px 20px 84px; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: 'Orbitron', sans-serif; font-size: 1.25rem; font-weight: 800; letter-spacing: 0.08em; color: #FFFFFF; text-decoration: none; }
+    .brand img { width: 34px; height: 34px; border-radius: 8px; }
+    .brand span { color: #FFFFFF; }
+    nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 0.94rem; }
+    nav a:hover { color: var(--cyan); }
+    select { background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 0.88rem; }
+    .hero { text-align: center; padding: 48px 10px 38px; }
+    .hero-logo { width: 92px; height: 92px; border-radius: 22px; box-shadow: 0 12px 32px rgba(43,90,152,0.35); margin-bottom: 16px; }
+    .badge { display: inline-block; background: #142851; color: var(--cyan); padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; margin-bottom: 14px; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin: 0 0 14px; }
+    .lead { color: var(--muted); font-size: 1.08rem; max-width: 660px; margin: 0 auto 26px; }
+    .cta { display: inline-block; background: var(--blue); color: #fff; text-decoration: none; padding: 14px 28px; border-radius: 12px; font-weight: 700; font-size: 1rem; transition: background .15s; }
+    .cta:hover { background: #3B7ABB; }
+    .cta-sub { display: block; color: var(--muted); font-size: 0.85rem; margin-top: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 30px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+    .card h3 { margin: 0 0 8px; color: var(--cyan); font-size: 1.04rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+    h2 { margin-top: 50px; font-size: 1.55rem; text-align: center; }
+    .table-wrap { overflow-x: auto; margin-top: 16px; border-radius: 14px; border: 1px solid var(--line); scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+    .table-wrap::-webkit-scrollbar { display: none; }
+    .swipe-hint { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 22px; }
+    .step { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+    .step-num { display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 50%; background: #142851; color: var(--cyan); font-weight: 800; font-size: 0.85rem; margin-bottom: 10px; }
+    .step h4 { margin: 0 0 6px; font-size: 1rem; color: var(--text); }
+    .step p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    .faq-list { margin-top: 22px; display: flex; flex-direction: column; gap: 12px; }
+    details.faq { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; }
+    details.faq[open] { border-color: rgba(90,162,214,0.45); }
+    details.faq summary { cursor: pointer; font-weight: 700; font-size: 0.98rem; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after { content: "+"; color: var(--cyan); font-size: 1.2rem; font-weight: 400; }
+    details.faq[open] summary::after { content: "−"; }
+    details.faq p { margin: 10px 0 0; font-size: 0.92rem; color: var(--muted); line-height: 1.6; }
+    .cmp-toggle { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+    .cmp-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 8px 18px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: all .15s; }
+    .cmp-btn.active { background: var(--blue); border-color: var(--cyan); color: #fff; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); min-width: 620px; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; font-size: 0.92rem; }
+    th { background: #142851; color: var(--text); }
+    tr:last-child td { border-bottom: 0; }
+    .ok { color: var(--cyan); font-weight: 700; }
+    .bottom-cta { margin-top: 40px; text-align: center; background: linear-gradient(135deg, #142851 0%, #1D2126 100%); border: 1px solid var(--line); border-radius: 20px; padding: 36px 20px; }
+    .bottom-cta h3 { margin: 0 0 8px; font-size: 1.5rem; }
+    .bottom-cta p { margin: 0 0 22px; color: var(--muted); }
+    footer { margin-top: 50px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    footer a { color: var(--cyan); text-decoration: none; }
+    .cookie-reopen { position: fixed; bottom: 16px; left: 16px; width: 46px; height: 46px; border-radius: 50%; background: #1D2126; border: 1px solid rgba(90,162,214,0.35); color: #9AA7B4; display: none; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 10px 26px rgba(0,0,0,0.5); z-index: 9998; transition: border-color .2s, color .2s; }
+    .cookie-reopen:hover { border-color: #5AA2D6; color: #5AA2D6; }
+    .notice-panel { position: fixed; bottom: 16px; left: 16px; right: 16px; max-width: 520px; margin-left: auto; background: rgba(29,33,38,0.96); backdrop-filter: blur(16px); border: 1px solid #38424B; border-top: 3px solid #2B5A98; border-radius: 22px; padding: 20px 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.7); z-index: 9999; display: none; }
+    .notice-close { position: absolute; top: 14px; right: 14px; background: transparent; border: 0; color: #9AA7B4; cursor: pointer; padding: 4px 7px; border-radius: 999px; font-size: 16px; line-height: 1; }
+    .notice-close:hover { background: rgba(255,255,255,0.08); color: #F4F6F8; }
+    .notice-title { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1rem; margin: 0 0 6px; padding-right: 26px; }
+    .notice-body { font-size: 0.86rem; color: #C9D3DE; margin: 0 0 8px; line-height: 1.5; }
+    .notice-links { font-size: 0.78rem; color: #9AA7B4; margin: 0 0 14px; }
+    .notice-links a { color: #5AA2D6; text-decoration: underline; font-weight: 600; }
+    .notice-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn-primary-c { flex: 1; min-width: 155px; background: #2B5A98; border: 0; color: #fff; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.76rem; padding: 11px 16px; border-radius: 12px; cursor: pointer; }
+    .btn-primary-c:hover { background: #3B7ABB; }
+    .btn-prefs-c { background: rgba(255,255,255,0.06); border: 1px solid rgba(90,162,214,0.35); color: #5AA2D6; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.76rem; padding: 11px 14px; border-radius: 12px; cursor: pointer; }
+    .btn-prefs-c:hover { background: rgba(255,255,255,0.12); }
+    .btn-decline-c { background: transparent; border: 0; color: #9AA7B4; font-size: 0.78rem; padding: 8px 10px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .btn-decline-c:hover { color: #F4F6F8; }
+    .pmodal { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10000; }
+    .pmodal-card { width: 100%; max-width: 440px; background: #1D2126; border: 1px solid #38424B; border-radius: 22px; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.75); }
+    .pmodal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .pmodal-head h3 { margin: 0; font-size: 1.15rem; }
+    .pmodal-sub { margin: 0 0 16px; font-size: 0.8rem; color: #9AA7B4; }
+    .pref-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; background: rgba(255,255,255,0.04); border: 1px solid #38424B; border-radius: 14px; margin-bottom: 10px; }
+    .pref-row strong { display: block; font-size: 0.88rem; }
+    .pref-row span { display: block; font-size: 0.75rem; color: #9AA7B4; }
+    .switch { position: relative; width: 42px; height: 22px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; inset: 0; background: rgba(255,255,255,0.14); border-radius: 999px; transition: .2s; }
+    .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .2s; }
+    .switch input:checked + .slider { background: #5AA2D6; }
+    .switch input:checked + .slider:before { transform: translateX(20px); }
+    .switch input:disabled + .slider { opacity: 0.65; cursor: not-allowed; }
+    .pmodal-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+  </style>
+  <!-- Google Consent Mode v2 + GTM (loads in <head> for Advanced Consent Mode) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ window.dataLayer.push(arguments); }
+    var _pagiroSaved = null;
+    try { _pagiroSaved = JSON.parse(localStorage.getItem('cookie_consent_v2') || 'null'); } catch (e) {}
+    gtag('consent', 'default', {
+      analytics_storage: (_pagiroSaved && _pagiroSaved.analytics) ? 'granted' : 'denied',
+      ad_storage: (_pagiroSaved && _pagiroSaved.marketing) ? 'granted' : 'denied',
+      ad_user_data: (_pagiroSaved && _pagiroSaved.marketing) ? 'granted' : 'denied',
+      ad_personalization: (_pagiroSaved && _pagiroSaved.marketing) ? 'granted' : 'denied',
+      personalization_storage: (_pagiroSaved && _pagiroSaved.marketing) ? 'granted' : 'denied',
+      functionality_storage: 'granted',
+      security_storage: 'granted',
+      wait_for_update: 500
+    });
+    gtag('js', new Date());
+  </script>
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-THNPK2JB');</script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../pt/"><img src="../icon.png?v=2" alt="Pagiro logo" /><div>Pag<span>iro</span></div></a>
+      <nav>
+        <a id="navFeatures" href="#features">Features</a>
+        <a id="navCompare" href="#compare">Compare</a>
+        <a id="navPrivacy" href="../privacy.html">Privacy</a>
+        <select id="langSelect" aria-label="Language">
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="it">Italiano</option>
+          <option value="pt">Português</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="ru">Русский</option>
+          <option value="zh">中文</option>
+        </select>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <img class="hero-logo" src="../icon.png?v=2" alt="Pagiro" /><br/>
+      <div class="badge">EPUB • PDF • TXT • 100% Offline</div>
+      <h1 id="heroTitle"></h1>
+      <p class="lead" id="heroLead"></p>
+      <a class="cta" id="heroCta" href="https://play.google.com/store/apps/details?id=app.pagiro.reader"></a>
+      <span class="cta-sub" id="heroSub"></span>
+    </section>
+
+    <section id="features" class="grid"></section>
+
+    <section id="compare">
+      <h2 id="cmpTitle"></h2>
+      <p style="text-align:center;color:var(--muted);max-width:680px;margin:8px auto 0;font-size:0.96rem;">Built for heavy readers, web-novel fans and commuters — compare every feature side by side before choosing.</p>
+      <div class="cmp-toggle" role="tablist">
+        <button class="cmp-btn active" id="cmpBtnFree" type="button">Free</button>
+        <button class="cmp-btn" id="cmpBtnPro" type="button">Pro (One-time)</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th id="thFeat"></th>
+              <th id="thPagiro">Pagiro Free</th>
+              <th id="thReadEra">ReadEra Free</th>
+              <th id="thMoon">Moon+ Free</th>
+              <th id="thSpeech">Speechify Free</th>
+            </tr>
+          </thead>
+          <tbody id="cmpBody"></tbody>
+        </table>
+      </div>
+
+      <div class="bottom-cta">
+        <h3 id="bctaTitle"></h3>
+        <p id="bctaDesc"></p>
+        <a class="cta" id="bottomCta" href="https://play.google.com/store/apps/details?id=app.pagiro.reader"></a>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h4>Import your files</h4>
+          <p>Open any EPUB, PDF or TXT from your phone, Downloads or WhatsApp — 100% locally and privately.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h4>Read or switch to Audiobook</h4>
+          <p>Enjoy continuous vertical reading with page &amp; % indicator, or tap Listen to start offline TTS right at your paragraph.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h4>Keep every quote &amp; progress</h4>
+          <p>Highlight in 5 colors, add notes, translate words, edit book covers and share quote cards for social media.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>Is Pagiro really free with no ads?</summary>
+          <p>Yes. Reading EPUB, PDF and TXT files, Grid/List views, Authors/Series grouping, foreground TTS, social quote cards and the zero-spoiler community are all free with zero ads. Optional Pagiro Pro is a single one-time payment (€5.99–€6.99) — never a monthly subscription.</p>
+        </details>
+        <details class="faq">
+          <summary>Does offline TTS work without internet?</summary>
+          <p>100%. Pagiro uses the TTS voices installed on your Android device (such as Google HD, Samsung TTS or SherpaTTS), requiring zero internet or cloud fees.</p>
+        </details>
+        <details class="faq">
+          <summary>Does Pagiro switch voices automatically when I open a book in another language?</summary>
+          <p>Yes. Pagiro reads each EPUB's language metadata and automatically selects the best matching offline voice installed on your phone.</p>
+        </details>
+        <details class="faq">
+          <summary>Why choose Pagiro over ReadEra Premium, Moon+ Reader Pro or Speechify?</summary>
+          <p>Speechify costs around $139/year, ReadEra Premium costs $10.49–$14.99, and Moon+ Reader Pro ~$9.99. Pagiro Pro is €5.99–€6.99 one-time and adds exclusive features: pronunciation dictionary, auto book-language voice, real EPUB/PDF cover embedding, quote cards and a zero-spoiler community.</p>
+        </details>
+        <details class="faq">
+          <summary>What is the pronunciation dictionary?</summary>
+          <p>Add custom replacements for character names, fantasy locations, acronyms or foreign words so the TTS narrator always pronounces them the way you expect.</p>
+        </details>
+        <details class="faq">
+          <summary>Can I fix missing book covers and embed metadata inside EPUB or PDF?</summary>
+          <p>Yes. Edit title, author, series and synopsis and embed a new cover directly inside the original EPUB or PDF file.</p>
+        </details>
+        <details class="faq">
+          <summary>Are my ebooks uploaded to any server?</summary>
+          <p>Never. Your EPUB, PDF and TXT files stay strictly on your Android device. Sign-in with Google is optional and only used to link your Pagiro Pro license.</p>
+        </details>
+        <details class="faq">
+          <summary>Does it work with the screen off and car Bluetooth controls?</summary>
+          <p>Yes in Pagiro Pro. Pagiro integrates Android MediaSession with book cover art and play/pause/skip controls on your lock screen, headphones and car dashboard.</p>
+        </details>
+        <details class="faq">
+          <summary>Can I highlight quotes, add notes, translate and share to social media?</summary>
+          <p>Yes. Pick exact sentences, choose from 5 highlight colors, attach personal notes, translate or search with one tap, export to Markdown, and generate clean quote cards ready to share.</p>
+        </details>
+        <details class="faq">
+          <summary>Which formats and languages does Pagiro support?</summary>
+          <p>Pagiro supports EPUB, PDF and TXT files and is natively localized in 10 languages: English, Spanish, Italian, Portuguese (Brazil), French, German, Japanese, Korean, Russian and Simplified Chinese.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 Pagiro by <a id="footAuthor" href="https://fabianbata.it/?utm_source=pagiro_landing&amp;utm_medium=footer&amp;utm_campaign=app_website" target="_blank" rel="noopener">Fabian Bata</a></div>
+      <div>
+        <a id="footPrivacy" href="../privacy.html"></a> ·
+        <a id="footMail" href="#contact" rel="nofollow">Contact</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Floating re-open button (matches CookieBanner.astro) -->
+  <button id="site-pref-toggle" class="cookie-reopen" title="Privacy preferences" aria-label="Privacy preferences">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><path d="M8.5 8.5v.01"/><path d="M16 12.5v.01"/><path d="M12 16v.01"/><path d="M11 12v.01"/></svg>
+  </button>
+
+  <!-- Non-blocking Floating Notice Panel (GDPR / AEPD / Consent Mode v2) -->
+  <div id="site-notice-panel" class="notice-panel" role="region" aria-label="Privacy notice">
+    <button id="btn-site-notice-x" class="notice-close" aria-label="Close">✕</button>
+    <p class="notice-title"><span>🍪</span> <span id="ckTitle">Your privacy on Pagiro</span></p>
+    <p class="notice-body" id="cookieText"></p>
+    <p class="notice-links"><a id="ckPrivacyLink" href="../privacy.html">Privacy Policy</a></p>
+    <div class="notice-actions">
+      <button id="btn-site-notice-accept" class="btn-primary-c">✓ Accept &amp; continue</button>
+      <button id="btn-site-notice-prefs" class="btn-prefs-c">Configure</button>
+      <button id="btn-site-notice-decline" class="btn-decline-c">Only necessary</button>
+    </div>
+  </div>
+
+  <!-- Granular Preferences Modal -->
+  <div id="site-privacy-dialog" class="pmodal" role="dialog" aria-modal="true">
+    <div class="pmodal-card">
+      <div class="pmodal-head">
+        <h3 id="pmTitle">Cookie Preferences</h3>
+        <button id="btn-privacy-dialog-close" class="notice-close" style="position:static" aria-label="Close">✕</button>
+      </div>
+      <p class="pmodal-sub" id="pmSub">Choose which categories to enable. You can change this anytime from the bottom-left button.</p>
+      <div class="pref-row">
+        <div><strong id="pmNecT">Necessary (Technical)</strong><span id="pmNecD">Essential for the website to work.</span></div>
+        <label class="switch"><input type="checkbox" checked disabled /><span class="slider"></span></label>
+      </div>
+      <div class="pref-row">
+        <div><strong id="pmAnaT">Analytics (Statistics)</strong><span id="pmAnaD">Anonymous traffic measurement (GA4 / GTM).</span></div>
+        <label class="switch"><input type="checkbox" id="pref-analytics-toggle" /><span class="slider"></span></label>
+      </div>
+      <div class="pref-row">
+        <div><strong id="pmMktT">Marketing &amp; Social</strong><span id="pmMktD">Optional embedded media &amp; campaigns.</span></div>
+        <label class="switch"><input type="checkbox" id="pref-marketing-toggle" /><span class="slider"></span></label>
+      </div>
+      <div class="pmodal-actions">
+        <button id="btn-save-privacy-prefs" class="btn-primary-c">Save preferences</button>
+        <button id="btn-reject-privacy-prefs" class="btn-decline-c">Reject non-essential</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function initGaIfAllowed() { /* GTM loaded in <head> with Consent Mode v2 */ }
+    function trackEvent(name, params) {
+      window.dataLayer.push(Object.assign({ event: name }, params || {}));
+    }
+
+    const data = {
+      en: {
+        nf:"Features", nc:"Compare", np:"Privacy",
+        ht:"Read your books or listen<br/>like a real audiobook.",
+        hl:"Pagiro is a local-first ebook reader and offline TTS listener for Android. No ads, no subscriptions, built for serious readers.",
+        cta:"Coming soon on Google Play", sub:"Optional one-time Pagiro Pro • €5.99 – €6.99",
+        cards:[
+          ["Auto book-language voice","Automatically switches TTS voice to match each EPUB language."],
+          ["Audiobook mode","Speed, pitch, sleep timer, car Bluetooth controls & pronunciation dictionary."],
+          ["Continuous vertical reading","Chapters append seamlessly without buttons, plus page & % footer."],
+          ["Real metadata editor","Edit title, author, series & embed covers directly into EPUB/PDF."],
+          ["Quotes, notes & translate","Pick exact sentences, add notes, 5 colors, translate & social quote cards."],
+          ["Zero-spoiler community","Categorized lists & chapter-filtered discussions so twists stay safe."]
+        ],
+        ct:"Compare Pagiro", tf:"Feature",
+        rows:[
+          ["Price","€5.99 – €6.99 (once)","$10.49 – $14.99 (once)","~$9.99 (once)","~$139 / year"],
+          ["Formats (EPUB / PDF / TXT)","Yes","Yes","Yes","PDF / TXT"],
+          ["Offline background TTS","Yes","Yes","Basic","Cloud / Limited"],
+          ["Auto voice by book language","Yes","Limited","No","No"],
+          ["Pronunciation dictionary","Yes","No","No","No"],
+          ["Dedicated Audiobook mode","Yes","Basic","Basic","Yes"],
+          ["Car Bluetooth MediaSession","Yes","Basic","No","Yes"],
+          ["Continuous vertical reading","Yes","Yes","Yes","No"],
+          ["Page & % reading footer","Yes","Yes","Yes","No"],
+          ["Inline EPUB illustrations","Yes","Yes","Yes","No"],
+          ["Swipe across chapters","Yes","Yes","Yes","No"],
+          ["Embed covers in EPUB/PDF","Yes","App-only","No","No"],
+          ["Quotes, notes & 5 colors","Yes","Yes","Yes","No"],
+          ["Markdown quote export","Yes","Basic","Yes","No"],
+          ["Native Translate & Search","Yes","Yes","Yes","No"],
+          ["Social quote cards","Yes","No","No","No"],
+          ["Zero-spoiler community","Yes","No","No","No"],
+          ["Custom fonts (.ttf/.otf)","Yes","Yes","Yes","No"],
+          ["10 native app languages","Yes","Yes","Yes","Limited"],
+          ["Local-first privacy (no uploads)","Yes","Yes","Yes","Cloud"],
+          ["No ads / No subscription","Yes","Yes","Yes","No"]
+        ],
+        bt:"Ready to upgrade how you read and listen?",
+        bd:"Start free on Android today. Unlock Pagiro Pro once — keep it forever.",
+        cookie:"We use optional privacy-friendly analytics (GA4) only with your consent.",
+        acc:"Accept", dec:"Decline", subj:"[Pagiro] Website Inquiry"
+      },
+      es: {
+        nf:"Funciones", nc:"Comparativa", np:"Privacidad",
+        ht:"Lee tus libros o escúchalos<br/>como un audiolibro real.",
+        hl:"Pagiro es el lector local y reproductor TTS offline para Android. Sin anuncios, sin suscripciones mensuales y hecho para lectores exigentes.",
+        cta:"Próximamente en Google Play", sub:"Pago único opcional Pagiro Pro • €5.99 – €6.99",
+        cards:[
+          ["Voz automática por idioma","Detecta el idioma de cada EPUB y cambia la voz TTS automáticamente."],
+          ["Modo Audiolibro","Velocidad, tono, temporizador, controles Bluetooth para el coche y pronunciación."],
+          ["Lectura vertical continua","Los capítulos se añaden solos sin botones, con pie de página y %."],
+          ["Editor real de metadatos","Edita título, autor, serie e incrusta la portada dentro del EPUB/PDF."],
+          ["Citas, notas y traducir","Elige la frase exacta, añade notas, 5 colores, traduce y crea tarjetas."],
+          ["Comunidad Cero Spoilers","Listas por categoría y debates filtrados por tu capítulo actual."]
+        ],
+        ct:"Compara Pagiro", tf:"Función",
+        rows:[
+          ["Precio","€5.99 – €6.99 (único)","$10.49 – $14.99 (único)","~$9.99 (único)","~$139 / año"],
+          ["Formatos (EPUB / PDF / TXT)","Sí","Sí","Sí","PDF / TXT"],
+          ["TTS en segundo plano offline","Sí","Sí","Básico","Nube / Limitado"],
+          ["Voz automática por idioma","Sí","Limitado","No","No"],
+          ["Diccionario de pronunciación","Sí","No","No","No"],
+          ["Modo Audiolibro dedicado","Sí","Básico","Básico","Sí"],
+          ["Controles Bluetooth coche","Sí","Básico","No","Sí"],
+          ["Lectura vertical continua","Sí","Sí","Sí","No"],
+          ["Pie de página y % constante","Sí","Sí","Sí","No"],
+          ["Ilustraciones EPUB en capítulo","Sí","Sí","Sí","No"],
+          ["Swipe fluido entre capítulos","Sí","Sí","Sí","No"],
+          ["Incrustar portada en EPUB/PDF","Sí","Solo en app","No","No"],
+          ["Citas, notas y 5 colores","Sí","Sí","Sí","No"],
+          ["Exportar citas a Markdown","Sí","Básico","Sí","No"],
+          ["Traducir y Buscar nativo","Sí","Sí","Sí","No"],
+          ["Tarjetas de citas para redes","Sí","No","No","No"],
+          ["Comunidad sin spoilers","Sí","No","No","No"],
+          ["Fuentes personalizadas (.ttf/.otf)","Sí","Sí","Sí","No"],
+          ["10 idiomas nativos","Sí","Sí","Sí","Limitado"],
+          ["Privacidad local (sin subir libros)","Sí","Sí","Sí","Nube"],
+          ["Sin anuncios / Sin suscripción","Sí","Sí","Sí","No"]
+        ],
+        bt:"¿Listo para mejorar cómo lees y escuchas?",
+        bd:"Empieza gratis en Android. Desbloquea Pagiro Pro una sola vez y es tuyo para siempre.",
+        cookie:"Usamos analítica opcional respetuosa con la privacidad (GA4) solo si la aceptas.",
+        acc:"Aceptar", dec:"Rechazar", subj:"[Pagiro] Consulta desde la web"
+      },
+      it: {
+        nf:"Funzioni", nc:"Confronto", np:"Privacy",
+        ht:"Leggi i tuoi libri o ascoltali<br/>come un vero audiolibro.",
+        hl:"Pagiro è il lettore ebook locale e TTS offline per Android. Senza pubblicità, senza abbonamenti mensili.",
+        cta:"Presto su Google Play", sub:"Acquisto unico opzionale Pagiro Pro • €5.99 – €6.99",
+        cards:[
+          ["Voce automatica per lingua","Cambia voce TTS automaticamente in base alla lingua dell'EPUB."],
+          ["Modalità Audiolibro","Velocità, tono, timer, comandi Bluetooth auto e dizionario di pronuncia."],
+          ["Lettura verticale continua","I capitoli scorrono senza pulsanti, con pagina e % sempre visibili."],
+          ["Editor metadati reale","Modifica titolo, autore, serie e incorpora la copertina in EPUB/PDF."],
+          ["Citazioni, note e traduzione","Scegli la frase esatta, note, 5 colori, traduzione e schede social."],
+          ["Community Zero Spoiler","Liste per categoria e discussioni filtrate per capitolo."]
+        ],
+        ct:"Confronta Pagiro", tf:"Funzione",
+        rows:[
+          ["Prezzo","€5.99 – €6.99 (unico)","$10.49 – $14.99 (unico)","~$9.99 (unico)","~$139 / anno"],
+          ["Formati (EPUB / PDF / TXT)","Sì","Sì","Sì","PDF / TXT"],
+          ["TTS offline in background","Sì","Sì","Base","Cloud / Limitato"],
+          ["Voce automatica per lingua","Sì","Limitato","No","No"],
+          ["Dizionario di pronuncia","Sì","No","No","No"],
+          ["Modalità Audiolibro dedicata","Sì","Base","Base","Sì"],
+          ["Comandi Bluetooth auto","Sì","Base","No","Sì"],
+          ["Lettura verticale continua","Sì","Sì","Sì","No"],
+          ["Piè di pagina e % costante","Sì","Sì","Sì","No"],
+          ["Illustrazioni EPUB nei capitoli","Sì","Sì","Sì","No"],
+          ["Swipe tra capitoli","Sì","Sì","Sì","No"],
+          ["Copertina in EPUB/PDF","Sì","Solo in app","No","No"],
+          ["Citazioni, note e 5 colori","Sì","Sì","Sì","No"],
+          ["Esporta citazioni Markdown","Sì","Base","Sì","No"],
+          ["Traduci e Cerca nativo","Sì","Sì","Sì","No"],
+          ["Schede citazioni social","Sì","No","No","No"],
+          ["Community senza spoiler","Sì","No","No","No"],
+          ["Font personalizzati (.ttf/.otf)","Sì","Sì","Sì","No"],
+          ["10 lingue native","Sì","Sì","Sì","Limitato"],
+          ["Privacy locale (nessun upload)","Sì","Sì","Sì","Cloud"],
+          ["Niente pubblicità / Niente abbonamento","Sì","Sì","Sì","No"]
+        ],
+        bt:"Pronto a cambiare il modo in cui leggi e ascolti?",
+        bd:"Inizia gratis su Android. Sblocca Pagiro Pro una sola volta, per sempre.",
+        cookie:"Usiamo analisi opzionali rispettose della privacy (GA4) solo con il tuo consenso.",
+        acc:"Accetta", dec:"Rifiuta", subj:"[Pagiro] Richiesta dal sito"
+      },
+      pt: {
+        nf:"Recursos", nc:"Comparar", np:"Privacidade",
+        ht:"Leia seus livros ou ouça<br/>como um audiolivro real.",
+        hl:"Pagiro é o leitor local e TTS offline para Android. Sem anúncios e sem assinaturas mensais.",
+        cta:"Em breve no Google Play", sub:"Pagamento único opcional Pagiro Pro • €5.99 – €6.99",
+        cards:[
+          ["Voz automática por idioma","Troca a voz TTS conforme o idioma de cada EPUB."],
+          ["Modo Audiolivro","Velocidade, tom, timer, Bluetooth do carro e dicionário de pronúncia."],
+          ["Leitura vertical contínua","Capítulos carregam sozinhos sem botões, com página e %."],
+          ["Editor real de metadados","Edite título, autor, série e incorpore capas no EPUB/PDF."],
+          ["Citações, notas e traduzir","Frase exata, notas, 5 cores, tradução e cartões sociais."],
+          ["Comunidade Zero Spoiler","Listas por categoria e debates filtrados por capítulo."]
+        ],
+        ct:"Compare o Pagiro", tf:"Recurso",
+        rows:[
+          ["Preço","€5.99 – €6.99 (único)","$10.49 – $14.99 (único)","~$9.99 (único)","~$139 / ano"],
+          ["TTS offline em segundo plano","Sim","Sim","Básico","Nuvem / Limitado"],
+          ["Dicionário de pronúncia","Sim","Não","Não","Não"],
+          ["Voz automática por idioma","Sim","Limitado","Não","Não"],
+          ["Incorporar capa EPUB/PDF","Sim","Só no app","Não","Não"],
+          ["Cartões de citação","Sim","Não","Não","Não"],
+          ["Comunidade sem spoilers","Sim","Não","Não","Não"]
+        ],
+        bt:"Pronto para ler e ouvir em outro nível?",
+        bd:"Comece grátis no Android. Pagiro Pro é pago apenas uma vez.",
+        cookie:"Usamos análises opcionais (GA4) apenas com seu consentimento.",
+        acc:"Aceitar", dec:"Recusar", subj:"[Pagiro] Contato pelo site"
+      },
+      fr: {
+        nf:"Fonctions", nc:"Comparer", np:"Confidentialité",
+        ht:"Lisez vos livres ou écoutez-les<br/>comme un vrai livre audio.",
+        hl:"Pagiro est le lecteur d'ebooks local et TTS hors ligne pour Android. Sans pub ni abonnement.",
+        cta:"Bientôt sur Google Play", sub:"Achat unique optionnel Pagiro Pro • €5.99 – €6.99",
+        cards:[
+          ["Voix auto selon la langue","Adapte la voix TTS à la langue de chaque EPUB."],
+          ["Mode Livre audio","Vitesse, tonalité, minuterie, Bluetooth voiture et prononciation."],
+          ["Lecture verticale continue","Les chapitres s'enchaînent sans boutons, avec page et %."],
+          ["Éditeur de métadonnées réel","Intègre titre, auteur et couverture dans l'EPUB/PDF."],
+          ["Citations, notes & traduction","Phrases exactes, notes, 5 couleurs et cartes sociales."],
+          ["Communauté Zéro Spoiler","Listes par catégorie et discussions filtrées par chapitre."]
+        ],
+        ct:"Comparer Pagiro", tf:"Fonction",
+        rows:[
+          ["Prix","€5.99 – €6.99 (unique)","$10.49 – $14.99 (unique)","~$9.99 (unique)","~$139 / an"],
+          ["TTS hors ligne arrière-plan","Oui","Oui","Basique","Cloud / Limité"],
+          ["Dictionnaire de prononciation","Oui","Non","Non","Non"],
+          ["Voix auto par langue","Oui","Limité","Non","Non"],
+          ["Couverture intégrée EPUB/PDF","Oui","App seulement","Non","Non"],
+          ["Cartes de citations","Oui","Non","Non","Non"],
+          ["Communauté sans spoilers","Oui","Non","Non","Non"]
+        ],
+        bt:"Prêt à transformer votre lecture ?",
+        bd:"Gratuit sur Android. Pagiro Pro en un seul achat, à vie.",
+        cookie:"Nous utilisons des statistiques optionnelles (GA4) uniquement avec votre accord.",
+        acc:"Accepter", dec:"Refuser", subj:"[Pagiro] Contact site web"
+      },
+      de: {
+        nf:"Funktionen", nc:"Vergleich", np:"Datenschutz",
+        ht:"Lies deine Bücher oder höre sie<br/>wie ein echtes Hörbuch.",
+        hl:"Pagiro ist der lokale E-Book-Reader mit Offline-TTS für Android. Keine Werbung, kein Abo.",
+        cta:"Bald bei Google Play", sub:"Optionale Einmalzahlung Pagiro Pro • €5.99 – €6.99",
+        cards:[
+          ["Automatische Sprachwahl","Wechselt die TTS-Stimme passend zur Sprache des EPUB."],
+          ["Hörbuch-Modus","Tempo, Tonhöhe, Timer, Auto-Bluetooth & Aussprachewörterbuch."],
+          ["Endloses vertikales Lesen","Kapitel laden automatisch ohne Buttons, inkl. Seite & %."],
+          ["Echter Metadaten-Editor","Titel, Autor & Cover direkt in EPUB/PDF einbetten."],
+          ["Zitate, Notizen & Übersetzen","Exakte Sätze, 5 Farben, Übersetzung & Zitatkarten."],
+          ["Spoilerfreie Community","Kategorisierte Listen & kapitelfiltrierte Diskussionen."]
+        ],
+        ct:"Pagiro im Vergleich", tf:"Funktion",
+        rows:[
+          ["Preis","€5.99 – €6.99 (einmalig)","$10.49 – $14.99 (einmalig)","~$9.99 (einmalig)","~$139 / Jahr"],
+          ["Offline Hintergrund-TTS","Ja","Ja","Basis","Cloud / Begrenzt"],
+          ["Aussprachewörterbuch","Ja","Nein","Nein","Nein"],
+          ["Auto-Stimme nach Sprache","Ja","Begrenzt","Nein","Nein"],
+          ["Cover in EPUB/PDF einbetten","Ja","Nur in App","Nein","Nein"],
+          ["Social-Zitatkarten","Ja","Nein","Nein","Nein"],
+          ["Spoilerfreie Community","Ja","Nein","Nein","Nein"]
+        ],
+        bt:"Bereit für ein besseres Lese- & Hörerlebnis?",
+        bd:"Kostenlos starten. Pagiro Pro einmalig freischalten – für immer.",
+        cookie:"Optionale Analyse (GA4) nur mit deiner Zustimmung.",
+        acc:"Akzeptieren", dec:"Ablehnen", subj:"[Pagiro] Anfrage über die Website"
+      },
+      ja: {
+        nf:"機能", nc:"比較", np:"プライバシー",
+        ht:"本を読むことも、<br/>オーディオブックとして聴くことも。",
+        hl:"Pagiroは広告・月額課金なしのAndroid向けローカル電子書籍＆オフラインTTSリーダーです。",
+        cta:"Google Playで近日公開", sub:"Pagiro Pro 買い切り • €5.99 – €6.99",
+        cards:[
+          ["書籍言語に合わせて自動音声切替","EPUBの言語を検出しTTS音声を自動で切り替えます。"],
+          ["オーディオブックモード","速度・高さ・タイマー・車載Bluetooth・発音辞書。"],
+          ["シームレス縦スクロール","ボタンなしで次章を自動連結。ページ数と%を常時表示。"],
+          ["本格的なメタデータ編集","EPUB/PDFファイル内に表紙や書誌情報を直接埋め込み。"],
+          ["引用・メモ・翻訳","文単位の選択、メモ、5色マーカー、翻訳、引用カード作成。"],
+          ["ネタバレ防止コミュニティ","カテゴリ別リストと話数フィルター付きトーク。"]
+        ],
+        ct:"他アプリとの比較", tf:"機能",
+        rows:[
+          ["価格","€5.99 – €6.99 (買い切り)","$10.49 – $14.99 (買い切り)","~$9.99 (買い切り)","~$139 / 年"],
+          ["オフラインTTS","はい","はい","基本のみ","クラウド / 制限あり"],
+          ["発音辞書","はい","いいえ","いいえ","いいえ"],
+          ["言語別の自動音声","はい","限定的","いいえ","いいえ"],
+          ["EPUB/PDF表紙埋め込み","はい","アプリ内のみ","いいえ","いいえ"],
+          ["SNS引用カード","はい","いいえ","いいえ","いいえ"],
+          ["ネタバレ防止コミュニティ","はい","いいえ","いいえ","いいえ"]
+        ],
+        bt:"読書とリスニングをもっと快適に",
+        bd:"無料で始めて、必要なときに買い切りでProへ。",
+        cookie:"同意がある場合のみ、匿名分析（GA4）を使用します。",
+        acc:"同意する", dec:"拒否", subj:"[Pagiro] サイトからのお問い合わせ"
+      },
+      ko: {
+        nf:"기능", nc:"비교", np:"개인정보",
+        ht:"책을 읽거나,<br/>진짜 오디오북처럼 들으세요.",
+        hl:"Pagiro는 광고·구독 없는 Android용 로컬 전자책 및 오프라인 TTS 리더입니다.",
+        cta:"Google Play 출시 예정", sub:"Pagiro Pro 일회성 구매 • €5.99 – €6.99",
+        cards:[
+          ["도서 언어 자동 음성 전환","EPUB 언어에 맞춰 TTS 음성을 자동으로 바꿉니다."],
+          ["오디오북 모드","속도, 음높이, 타이머, 차량 블루투스 및 발음 사전."],
+          ["끊김 없는 세로 읽기","버튼 없이 다음 장 자동 로드, 페이지 및 % 상시 표시."],
+          ["실제 메타데이터 편집","EPUB/PDF 파일에 표지와 정보를 직접 삽입."],
+          ["인용구·메모·번역","문장별 선택, 메모, 5가지 색상, 번역 및 SNS 카드."],
+          ["스포일러 방지 커뮤니티","카테고리별 목록과 장별 필터 토론."]
+        ],
+        ct:"앱 비교", tf:"기능",
+        rows:[
+          ["가격","€5.99 – €6.99 (일회성)","$10.49 – $14.99 (일회성)","~$9.99 (일회성)","~$139 / 년"],
+          ["오프라인 TTS","예","예","기본","클라우드 / 제한"],
+          ["발음 사전","예","아니요","아니요","아니요"],
+          ["언어별 자동 음성","예","제한적","아니요","아니요"],
+          ["EPUB/PDF 표지 삽입","예","앱 전용","아니요","아니요"],
+          ["SNS 인용 카드","예","아니요","아니요","아니요"],
+          ["스포일러 방지 커뮤니티","예","아니요","아니요","아니요"]
+        ],
+        bt:"지금 더 나은 독서를 시작하세요",
+        bd:"무료로 시작하고, 필요할 때 한 번만 결제하세요.",
+        cookie:"동의한 경우에만 익명 분석(GA4)을 사용합니다.",
+        acc:"동의", dec:"거절", subj:"[Pagiro] 웹사이트 문의"
+      },
+      ru: {
+        nf:"Функции", nc:"Сравнение", np:"Приватность",
+        ht:"Читайте книги или слушайте<br/>как настоящую аудиокнигу.",
+        hl:"Pagiro — локальная читалка и офлайн TTS-плеер для Android. Без рекламы и подписок.",
+        cta:"Скоро в Google Play", sub:"Разовая покупка Pagiro Pro • €5.99 – €6.99",
+        cards:[
+          ["Автовыбор голоса по языку","Сам подбирает голос TTS под язык каждого EPUB."],
+          ["Режим аудиокниги","Скорость, тон, таймер, Bluetooth в авто и словарь произношения."],
+          ["Непрерывное вертикальное чтение","Главы подгружаются сами без кнопок, видны стр. и %."],
+          ["Редактор метаданных","Встраивает обложку и данные прямо в EPUB/PDF."],
+          ["Цитаты, заметки и перевод","Точный выбор фразы, 5 цветов, перевод и карточки."],
+          ["Сообщество без спойлеров","Категории и обсуждения с фильтром по главам."]
+        ],
+        ct:"Сравнение", tf:"Функция",
+        rows:[
+          ["Цена","€5.99 – €6.99 (разово)","$10.49 – $14.99 (разово)","~$9.99 (разово)","~$139 / год"],
+          ["Офлайн TTS","Да","Да","Базовый","Облако / Лимит"],
+          ["Словарь произношения","Да","Нет","Нет","Нет"],
+          ["Автовыбор голоса","Да","Ограниченно","Нет","Нет"],
+          ["Обложка в EPUB/PDF","Да","Только в приложении","Нет","Нет"],
+          ["Карточки цитат","Да","Нет","Нет","Нет"],
+          ["Сообщество без спойлеров","Да","Нет","Нет","Нет"]
+        ],
+        bt:"Готовы читать и слушать удобнее?",
+        bd:"Начните бесплатно на Android. Pagiro Pro — один платёж навсегда.",
+        cookie:"Мы используем аналитику GA4 только с вашего согласия.",
+        acc:"Принять", dec:"Отклонить", subj:"[Pagiro] Вопрос с сайта"
+      },
+      zh: {
+        nf:"功能", nc:"对比", np:"隐私",
+        ht:"阅读电子书，<br/>或像真正的有声书一样聆听。",
+        hl:"Pagiro 是专为 Android 打造的本地阅读器与离线 TTS 听书应用。无广告、无月费。",
+        cta:"即将上线 Google Play", sub:"Pagiro Pro 一次买断 • €5.99 – €6.99",
+        cards:[
+          ["按书籍语言自动切换语音","自动识别 EPUB 语言并切换对应的 TTS 语音。"],
+          ["有声书模式","语速、音调、定时、车载蓝牙与自定义发音词典。"],
+          ["无缝纵向连续阅读","无需翻章按钮自动加载下一章，常显页码与进度百分比。"],
+          ["真实元数据编辑","直接将封面、书名、作者和系列信息写入 EPUB/PDF。"],
+          ["书摘、笔记与翻译","按句选择、个人笔记、5色高亮、翻译及社交书摘卡片。"],
+          ["零剧透社区","按分类浏览书单，按阅读章节过滤剧透。"]
+        ],
+        ct:"功能对比", tf:"功能",
+        rows:[
+          ["价格","€5.99 – €6.99 (买断)","$10.49 – $14.99 (买断)","~$9.99 (买断)","~$139 / 年"],
+          ["离线后台 TTS","支持","支持","基础","云端 / 受限"],
+          ["发音词典","支持","不支持","不支持","不支持"],
+          ["按语言自动语音","支持","有限","不支持","不支持"],
+          ["封面写入 EPUB/PDF","支持","仅限应用内","不支持","不支持"],
+          ["社交书摘卡片","支持","不支持","不支持","不支持"],
+          ["零剧透社区","支持","不支持","不支持","不支持"]
+        ],
+        bt:"准备好升级你的阅读与听书体验了吗？",
+        bd:"免费开始使用，一次买断永久拥有 Pagiro Pro。",
+        cookie:"仅在您同意后启用匿名统计（GA4）。",
+        acc:"同意", dec:"拒绝", subj:"[Pagiro] 官网咨询"
+      }
+    };
+
+    const freeRows = {
+      en: [
+        ["Price","€0 Free","€0 Free","€0 Free","€0 Free"],
+        ["Ads in free version","No ads","No ads","Yes (ads)","Limited"],
+        ["EPUB / PDF / TXT reading","Yes","Yes","Yes","Limited"],
+        ["Continuous vertical reading","Yes","Yes","Yes","No"],
+        ["ReadEra-style page & % footer","Yes","Yes","Yes","No"],
+        ["Foreground TTS listening","Yes","No (Pro only)","Basic","Very limited"],
+        ["Metadata edits","3 free","App-only","No","No"],
+        ["Quotes & highlights","Up to 10 / book","Basic","Basic","No"],
+        ["Social quote cards","Yes","No","No","No"],
+        ["Zero-spoiler community","Yes","No","No","No"],
+        ["Grid / List & Authors / Series","Yes","Yes","Yes","No"]
+      ],
+      es: [
+        ["Precio","€0 Gratis","€0 Gratis","€0 Gratis","€0 Gratis"],
+        ["Anuncios en versión gratis","Sin anuncios","Sin anuncios","Sí (anuncios)","Limitado"],
+        ["Lectura EPUB / PDF / TXT","Sí","Sí","Sí","Limitado"],
+        ["Lectura vertical continua","Sí","Sí","Sí","No"],
+        ["Pie página y % estilo ReadEra","Sí","Sí","Sí","No"],
+        ["TTS en primer plano","Sí","No (solo Pro)","Básico","Muy limitado"],
+        ["Edición de metadatos","3 gratis","Solo en app","No","No"],
+        ["Citas y subrayados","Hasta 10 / libro","Básico","Básico","No"],
+        ["Tarjetas de citas para redes","Sí","No","No","No"],
+        ["Comunidad sin spoilers","Sí","No","No","No"],
+        ["Grid / Lista y Autores / Series","Sí","Sí","Sí","No"]
+      ]
+    };
+    let compareMode = 'free';
+
+    function renderComparison(code) {
+      const t = data[code] || data.en;
+      const isFree = compareMode === 'free';
+      document.getElementById('cmpBtnFree').classList.toggle('active', isFree);
+      document.getElementById('cmpBtnPro').classList.toggle('active', !isFree);
+      document.getElementById('cmpBtnFree').textContent = code === 'es' ? 'Gratis (Free)' : (code === 'it' ? 'Gratis (Free)' : 'Free');
+      document.getElementById('cmpBtnPro').textContent = code === 'es' ? 'Pro (Pago único)' : (code === 'it' ? 'Pro (Unico)' : 'Pro (One-time)');
+      document.getElementById('thPagiro').textContent = isFree ? 'Pagiro Free' : 'Pagiro Pro';
+      document.getElementById('thReadEra').textContent = isFree ? 'ReadEra Free' : 'ReadEra Premium';
+      document.getElementById('thMoon').textContent = isFree ? 'Moon+ Free' : 'Moon+ Reader Pro';
+      document.getElementById('thSpeech').textContent = isFree ? 'Speechify Free' : 'Speechify';
+      const rows = isFree ? (freeRows[code] || freeRows.en) : t.rows;
+      document.getElementById('cmpBody').innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td class="ok">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('');
+    }
+
+    const sel = document.getElementById('langSelect');
+    function applyLang(code) {
+      const t = data[code] || data.en;
+      document.documentElement.lang = code;
+      document.getElementById('navFeatures').textContent = t.nf;
+      document.getElementById('navCompare').textContent = t.nc;
+      document.getElementById('navPrivacy').textContent = t.np;
+      document.getElementById('footPrivacy').textContent = t.np;
+      document.getElementById('heroTitle').innerHTML = t.ht;
+      document.getElementById('heroLead').textContent = t.hl;
+      document.getElementById('heroCta').textContent = t.cta;
+      document.getElementById('heroSub').textContent = t.sub;
+      document.getElementById('features').innerHTML = t.cards.map(c => `<div class="card"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');
+      document.getElementById('cmpTitle').textContent = t.ct;
+      document.getElementById('thFeat').textContent = t.tf;
+      renderComparison(code);
+      document.getElementById('bctaTitle').textContent = t.bt;
+      document.getElementById('bctaDesc').textContent = t.bd;
+      document.getElementById('bottomCta').textContent = t.cta;
+      document.getElementById('cookieText').textContent = t.cookie;
+      document.getElementById('ckPrivacyLink').textContent = t.np;
+      document.getElementById('btn-site-notice-accept').textContent = '✓ ' + t.acc;
+      document.getElementById('btn-site-notice-decline').textContent = t.dec;
+      const _fm = document.getElementById('footMail');
+      _fm.textContent = (code === 'es' ? 'Contacto' : code === 'it' ? 'Contatti' : code === 'fr' ? 'Contact' : code === 'de' ? 'Kontakt' : code === 'pt' ? 'Contato' : code === 'ja' ? 'お問い合わせ' : code === 'ko' ? '문의' : code === 'ru' ? 'Контакт' : code === 'zh' ? '联系我们' : 'Contact');
+      _fm.href = 'mai' + 'lto:' + 'fabian' + '@' + 'fabianbata.it' + '?subject=' + encodeURIComponent(t.subj);
+      const _fa = document.getElementById('footAuthor');
+      if (_fa) _fa.href = 'https://fabianbata.it/?utm_source=pagiro_landing&utm_medium=footer&utm_campaign=app_website&utm_content=' + encodeURIComponent(code);
+      localStorage.setItem('pagiro_lang', code);
+    }
+
+    document.getElementById('cmpBtnFree').addEventListener('click', () => { compareMode = 'free'; renderComparison(sel.value); trackEvent('toggle_compare_mode', { mode: 'free', lang: sel.value }); });
+    document.getElementById('cmpBtnPro').addEventListener('click', () => { compareMode = 'pro'; renderComparison(sel.value); trackEvent('toggle_compare_mode', { mode: 'pro', lang: sel.value }); });
+    document.getElementById('heroCta').addEventListener('click', () => trackEvent('click_play_hero', { lang: sel.value }));
+    document.getElementById('bottomCta').addEventListener('click', () => trackEvent('click_play_bottom', { lang: sel.value }));
+    document.getElementById('footMail').addEventListener('click', () => trackEvent('click_contact_email', { lang: sel.value }));
+
+    const saved = localStorage.getItem('pagiro_lang');
+    const browser = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    const initial = 'pt';
+    sel.value = initial;
+    applyLang(initial);
+    sel.addEventListener('change', () => {
+      trackEvent('change_language', { lang: sel.value });
+      window.location.href = '../' + sel.value + '/';
+    });
+
+    // Consent-gated GTM + Consent Mode v2 (cookie_consent_v2 + 180-day reprompt)
+    const CONSENT_KEY = 'cookie_consent_v2';
+    const REPROMPT_KEY = 'cookie_reprompt_date';
+    const REPROMPT_MS = 180 * 86400000;
+    const noticePanel = document.getElementById('site-notice-panel');
+    const reopenBtn = document.getElementById('site-pref-toggle');
+    const modal = document.getElementById('site-privacy-dialog');
+    const anaToggle = document.getElementById('pref-analytics-toggle');
+    const mktToggle = document.getElementById('pref-marketing-toggle');
+
+    function applyConsentPrefs(prefs) {
+      localStorage.setItem(CONSENT_KEY, JSON.stringify(prefs));
+      localStorage.setItem(REPROMPT_KEY, String(Date.now()));
+      noticePanel.style.display = 'none';
+      modal.style.display = 'none';
+      reopenBtn.style.display = 'flex';
+      gtag('consent', 'update', {
+        analytics_storage: prefs.analytics ? 'granted' : 'denied',
+        ad_storage: prefs.marketing ? 'granted' : 'denied',
+        ad_user_data: prefs.marketing ? 'granted' : 'denied',
+        ad_personalization: prefs.marketing ? 'granted' : 'denied',
+        personalization_storage: prefs.marketing ? 'granted' : 'denied',
+        functionality_storage: 'granted',
+        security_storage: 'granted'
+      });
+      if (prefs.analytics || prefs.marketing) {
+        initGaIfAllowed();
+      }
+    }
+
+    const rawConsent = localStorage.getItem(CONSENT_KEY);
+    const lastPrompt = Number(localStorage.getItem(REPROMPT_KEY) || 0);
+    const expired = !lastPrompt || (Date.now() - lastPrompt) > REPROMPT_MS;
+    if (rawConsent && !expired) {
+      try {
+        const p = JSON.parse(rawConsent);
+        anaToggle.checked = !!p.analytics;
+        mktToggle.checked = !!p.marketing;
+        reopenBtn.style.display = 'flex';
+        if (p.analytics || p.marketing) initGaIfAllowed();
+      } catch (e) {
+        noticePanel.style.display = 'block';
+      }
+    } else {
+      noticePanel.style.display = 'block';
+    }
+
+    document.getElementById('btn-site-notice-accept').addEventListener('click', () => applyConsentPrefs({ necessary: true, analytics: true, marketing: true }));
+    document.getElementById('btn-site-notice-decline').addEventListener('click', () => applyConsentPrefs({ necessary: true, analytics: false, marketing: false }));
+    document.getElementById('btn-site-notice-x').addEventListener('click', () => applyConsentPrefs({ necessary: true, analytics: false, marketing: false }));
+    document.getElementById('btn-site-notice-prefs').addEventListener('click', () => { noticePanel.style.display = 'none'; modal.style.display = 'flex'; });
+    reopenBtn.addEventListener('click', () => { modal.style.display = 'flex'; });
+    document.getElementById('btn-privacy-dialog-close').addEventListener('click', () => { modal.style.display = 'none'; reopenBtn.style.display = 'flex'; });
+    modal.addEventListener('click', (e) => { if (e.target === modal) { modal.style.display = 'none'; reopenBtn.style.display = 'flex'; } });
+    document.getElementById('btn-save-privacy-prefs').addEventListener('click', () => applyConsentPrefs({ necessary: true, analytics: anaToggle.checked, marketing: mktToggle.checked }));
+    document.getElementById('btn-reject-privacy-prefs').addEventListener('click', () => applyConsentPrefs({ necessary: true, analytics: false, marketing: false }));
+  </script>
+</body>
+</html>

@@ -151,6 +151,25 @@
     .switch input:disabled + .slider { opacity: 0.65; cursor: not-allowed; }
     .pmodal-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
   </style>
+  <!-- Google Consent Mode v2 + GTM (loads in <head> for Advanced Consent Mode) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ window.dataLayer.push(arguments); }
+    var _pagiroSaved = null;
+    try { _pagiroSaved = JSON.parse(localStorage.getItem('cookie_consent_v2') || 'null'); } catch (e) {}
+    gtag('consent', 'default', {
+      analytics_storage: (_pagiroSaved && _pagiroSaved.analytics) ? 'granted' : 'denied',
+      ad_storage: (_pagiroSaved && _pagiroSaved.marketing) ? 'granted' : 'denied',
+      ad_user_data: (_pagiroSaved && _pagiroSaved.marketing) ? 'granted' : 'denied',
+      ad_personalization: (_pagiroSaved && _pagiroSaved.marketing) ? 'granted' : 'denied',
+      personalization_storage: (_pagiroSaved && _pagiroSaved.marketing) ? 'granted' : 'denied',
+      functionality_storage: 'granted',
+      security_storage: 'granted',
+      wait_for_update: 500
+    });
+    gtag('js', new Date());
+  </script>
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-THNPK2JB');</script>
 </head>
 <body>
   <div class="wrap">
@@ -188,6 +207,7 @@
 
     <section id="compare">
       <h2 id="cmpTitle"></h2>
+      <p style="text-align:center;color:var(--muted);max-width:680px;margin:8px auto 0;font-size:0.96rem;">Built for heavy readers, web-novel fans and commuters — compare every feature side by side before choosing.</p>
       <div class="cmp-toggle" role="tablist">
         <button class="cmp-btn active" id="cmpBtnFree" type="button">Free</button>
         <button class="cmp-btn" id="cmpBtnPro" type="button">Pro (One-time)</button>
@@ -282,10 +302,10 @@
     </section>
 
     <footer>
-      <div>© 2026 Pagiro • Fabian Antonio Bata Barrios</div>
+      <div>© 2026 Pagiro by <a id="footAuthor" href="https://fabianbata.it/?utm_source=pagiro_landing&amp;utm_medium=footer&amp;utm_campaign=app_website" target="_blank" rel="noopener">Fabian Bata</a></div>
       <div>
         <a id="footPrivacy" href="privacy.html"></a> ·
-        <a id="footMail" href="mailto:fabian@fabianbata.it?subject=%5BPagiro%5D%20Contact">fabian@fabianbata.it</a>
+        <a id="footMail" href="#contact" rel="nofollow">Contact</a>
       </div>
     </footer>
   </div>
@@ -336,34 +356,7 @@
   </div>
 
   <script>
-    // Google Tag Manager + Consent Mode v2 (strict GDPR default = denied until accepted)
-    const GTM_ID = "GTM-THNPK2JB";
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){ window.dataLayer.push(arguments); }
-    gtag('consent', 'default', {
-      analytics_storage: 'denied',
-      ad_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied',
-      wait_for_update: 500
-    });
-    gtag('js', new Date());
-
-    function initGaIfAllowed() {
-      gtag('consent', 'update', {
-        analytics_storage: 'granted',
-        ad_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied'
-      });
-      if (window.__gtmLoaded) return;
-      window.__gtmLoaded = true;
-      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-      const s = document.createElement('script');
-      s.async = true;
-      s.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
-      document.head.appendChild(s);
-    }
+    function initGaIfAllowed() { /* GTM loaded in <head> with Consent Mode v2 */ }
     function trackEvent(name, params) {
       window.dataLayer.push(Object.assign({ event: name }, params || {}));
     }
@@ -390,14 +383,20 @@
           ["Auto voice by book language","Yes","Limited","No","No"],
           ["Pronunciation dictionary","Yes","No","No","No"],
           ["Dedicated Audiobook mode","Yes","Basic","Basic","Yes"],
-          ["Car Bluetooth controls","Yes","Basic","No","Yes"],
+          ["Car Bluetooth MediaSession","Yes","Basic","No","Yes"],
           ["Continuous vertical reading","Yes","Yes","Yes","No"],
+          ["Page & % reading footer","Yes","Yes","Yes","No"],
+          ["Inline EPUB illustrations","Yes","Yes","Yes","No"],
+          ["Swipe across chapters","Yes","Yes","Yes","No"],
           ["Embed covers in EPUB/PDF","Yes","App-only","No","No"],
           ["Quotes, notes & 5 colors","Yes","Yes","Yes","No"],
+          ["Markdown quote export","Yes","Basic","Yes","No"],
           ["Native Translate & Search","Yes","Yes","Yes","No"],
           ["Social quote cards","Yes","No","No","No"],
           ["Zero-spoiler community","Yes","No","No","No"],
           ["Custom fonts (.ttf/.otf)","Yes","Yes","Yes","No"],
+          ["10 native app languages","Yes","Yes","Yes","Limited"],
+          ["Local-first privacy (no uploads)","Yes","Yes","Yes","Cloud"],
           ["No ads / No subscription","Yes","Yes","Yes","No"]
         ],
         bt:"Ready to upgrade how you read and listen?",
@@ -428,12 +427,18 @@
           ["Modo Audiolibro dedicado","Sí","Básico","Básico","Sí"],
           ["Controles Bluetooth coche","Sí","Básico","No","Sí"],
           ["Lectura vertical continua","Sí","Sí","Sí","No"],
+          ["Pie de página y % constante","Sí","Sí","Sí","No"],
+          ["Ilustraciones EPUB en capítulo","Sí","Sí","Sí","No"],
+          ["Swipe fluido entre capítulos","Sí","Sí","Sí","No"],
           ["Incrustar portada en EPUB/PDF","Sí","Solo en app","No","No"],
           ["Citas, notas y 5 colores","Sí","Sí","Sí","No"],
+          ["Exportar citas a Markdown","Sí","Básico","Sí","No"],
           ["Traducir y Buscar nativo","Sí","Sí","Sí","No"],
           ["Tarjetas de citas para redes","Sí","No","No","No"],
           ["Comunidad sin spoilers","Sí","No","No","No"],
           ["Fuentes personalizadas (.ttf/.otf)","Sí","Sí","Sí","No"],
+          ["10 idiomas nativos","Sí","Sí","Sí","Limitado"],
+          ["Privacidad local (sin subir libros)","Sí","Sí","Sí","Nube"],
           ["Sin anuncios / Sin suscripción","Sí","Sí","Sí","No"]
         ],
         bt:"¿Listo para mejorar cómo lees y escuchas?",
@@ -457,12 +462,26 @@
         ct:"Confronta Pagiro", tf:"Funzione",
         rows:[
           ["Prezzo","€5.99 – €6.99 (unico)","$10.49 – $14.99 (unico)","~$9.99 (unico)","~$139 / anno"],
+          ["Formati (EPUB / PDF / TXT)","Sì","Sì","Sì","PDF / TXT"],
           ["TTS offline in background","Sì","Sì","Base","Cloud / Limitato"],
-          ["Dizionario di pronuncia","Sì","No","No","No"],
           ["Voce automatica per lingua","Sì","Limitato","No","No"],
+          ["Dizionario di pronuncia","Sì","No","No","No"],
+          ["Modalità Audiolibro dedicata","Sì","Base","Base","Sì"],
+          ["Comandi Bluetooth auto","Sì","Base","No","Sì"],
+          ["Lettura verticale continua","Sì","Sì","Sì","No"],
+          ["Piè di pagina e % costante","Sì","Sì","Sì","No"],
+          ["Illustrazioni EPUB nei capitoli","Sì","Sì","Sì","No"],
+          ["Swipe tra capitoli","Sì","Sì","Sì","No"],
           ["Copertina in EPUB/PDF","Sì","Solo in app","No","No"],
+          ["Citazioni, note e 5 colori","Sì","Sì","Sì","No"],
+          ["Esporta citazioni Markdown","Sì","Base","Sì","No"],
+          ["Traduci e Cerca nativo","Sì","Sì","Sì","No"],
           ["Schede citazioni social","Sì","No","No","No"],
-          ["Community senza spoiler","Sì","No","No","No"]
+          ["Community senza spoiler","Sì","No","No","No"],
+          ["Font personalizzati (.ttf/.otf)","Sì","Sì","Sì","No"],
+          ["10 lingue native","Sì","Sì","Sì","Limitato"],
+          ["Privacy locale (nessun upload)","Sì","Sì","Sì","Cloud"],
+          ["Niente pubblicità / Niente abbonamento","Sì","Sì","Sì","No"]
         ],
         bt:"Pronto a cambiare il modo in cui leggi e ascolti?",
         bd:"Inizia gratis su Android. Sblocca Pagiro Pro una sola volta, per sempre.",
@@ -735,7 +754,11 @@
       document.getElementById('ckPrivacyLink').textContent = t.np;
       document.getElementById('btn-site-notice-accept').textContent = '✓ ' + t.acc;
       document.getElementById('btn-site-notice-decline').textContent = t.dec;
-      document.getElementById('footMail').href = `mailto:fabian@fabianbata.it?subject=${encodeURIComponent(t.subj)}`;
+      const _fm = document.getElementById('footMail');
+      _fm.textContent = (code === 'es' ? 'Contacto' : code === 'it' ? 'Contatti' : code === 'fr' ? 'Contact' : code === 'de' ? 'Kontakt' : code === 'pt' ? 'Contato' : code === 'ja' ? 'お問い合わせ' : code === 'ko' ? '문의' : code === 'ru' ? 'Контакт' : code === 'zh' ? '联系我们' : 'Contact');
+      _fm.href = 'mai' + 'lto:' + 'fabian' + '@' + 'fabianbata.it' + '?subject=' + encodeURIComponent(t.subj);
+      const _fa = document.getElementById('footAuthor');
+      if (_fa) _fa.href = 'https://fabianbata.it/?utm_source=pagiro_landing&utm_medium=footer&utm_campaign=app_website&utm_content=' + encodeURIComponent(code);
       localStorage.setItem('pagiro_lang', code);
     }
 
@@ -775,7 +798,10 @@
         analytics_storage: prefs.analytics ? 'granted' : 'denied',
         ad_storage: prefs.marketing ? 'granted' : 'denied',
         ad_user_data: prefs.marketing ? 'granted' : 'denied',
-        ad_personalization: prefs.marketing ? 'granted' : 'denied'
+        ad_personalization: prefs.marketing ? 'granted' : 'denied',
+        personalization_storage: prefs.marketing ? 'granted' : 'denied',
+        functionality_storage: 'granted',
+        security_storage: 'granted'
       });
       if (prefs.analytics || prefs.marketing) {
         initGaIfAllowed();
