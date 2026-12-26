@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fabianbata.github.io/pagiro/sitemap.xml
