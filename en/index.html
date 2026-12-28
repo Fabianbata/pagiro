@@ -275,7 +275,7 @@
 
     <section class="hero">
       <img class="hero-logo" src="../icon.png?v=2" alt="Pagiro Android App Icon — EPUB, PDF &amp; TXT Reader with TTS" title="Pagiro — Ebook Reader &amp; Offline TTS" width="92" height="92" decoding="async" loading="eager" /><br/>
-      <div class="badge">EPUB • PDF • TXT • 100% Offline</div>
+      <div class="badge">EPUB • PDF • MOBI • FB2 • DOCX • CBZ • 100% Offline</div>
       <h1 id="heroTitle">Read EPUB Books or Listen Offline with TTS Voices</h1>
       <p class="lead" id="heroLead">Pagiro is a local-first ebook reader and offline TTS listener for Android. No ads, no subscriptions, built for serious readers.</p>
       <a class="cta" id="heroCta" href="https://play.google.com/store/apps/details?id=app.pagiro.reader">Coming soon on Google Play</a>
@@ -515,9 +515,20 @@
 
     document.getElementById('cmpBtnFree').addEventListener('click', () => { compareMode = 'free'; renderComparison(sel.value); trackEvent('toggle_compare_mode', { mode: 'free', lang: sel.value }); });
     document.getElementById('cmpBtnPro').addEventListener('click', () => { compareMode = 'pro'; renderComparison(sel.value); trackEvent('toggle_compare_mode', { mode: 'pro', lang: sel.value }); });
-    document.getElementById('heroCta').addEventListener('click', () => trackEvent('click_play_hero', { lang: sel.value }));
-    document.getElementById('bottomCta').addEventListener('click', () => trackEvent('click_play_bottom', { lang: sel.value }));
+    document.getElementById('heroCta').addEventListener('click', () => trackEvent('click_google_play', { location: 'hero', lang: sel.value }));
+    document.getElementById('bottomCta').addEventListener('click', () => trackEvent('click_google_play', { location: 'bottom_cta', lang: sel.value }));
     document.getElementById('footMail').addEventListener('click', () => trackEvent('click_contact_email', { lang: sel.value }));
+    document.getElementById('footAuthor').addEventListener('click', () => trackEvent('click_author_footer', { lang: sel.value }));
+    document.getElementById('faqList').addEventListener('toggle', (e) => {
+      if (e.target && e.target.open) trackEvent('expand_faq', { question: (e.target.querySelector('summary')?.textContent || '').slice(0, 60), lang: sel.value });
+    }, true);
+    let _sc50 = false, _sc90 = false;
+    window.addEventListener('scroll', () => {
+      const pct = (window.scrollY + window.innerHeight) / Math.max(1, document.documentElement.scrollHeight);
+      if (!_sc50 && pct >= 0.5) { _sc50 = true; trackEvent('scroll_depth', { percent: 50, lang: sel.value }); }
+      if (!_sc90 && pct >= 0.9) { _sc90 = true; trackEvent('scroll_depth', { percent: 90, lang: sel.value }); }
+    }, { passive: true });
+    trackEvent('view_lang_page', { lang: sel.value });
 
     const saved = localStorage.getItem('pagiro_lang');
     const browser = (navigator.language || 'en').slice(0, 2).toLowerCase();

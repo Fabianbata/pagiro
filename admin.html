@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Pagiro Moderation Console</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --surface: #141a22;
+      --elevated: #1c2430;
+      --border: #263140;
+      --text: #eef2f6;
+      --muted: #93a1b2;
+      --accent: #5aa2d6;
+      --gold: #f59e0b;
+      --green: #22c55e;
+      --red: #f43f5e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg); color: var(--text); min-height: 100vh;
+    }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 24px; background: var(--surface); border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 10;
+    }
+    header h1 { margin: 0; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+    .badge { background: var(--accent); color: #081018; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+    main { max-width: 980px; margin: 24px auto; padding: 0 16px 64px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; margin-bottom: 14px;
+    }
+    .login-box { max-width: 440px; margin: 48px auto; }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 12px 0 4px; }
+    input {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--elevated); color: var(--text); font-size: 14px;
+    }
+    button {
+      cursor: pointer; border: none; border-radius: 10px; padding: 9px 14px;
+      font-weight: 600; font-size: 13px; transition: opacity .15s;
+    }
+    button:hover { opacity: .88; }
+    .btn-primary { background: var(--accent); color: #081018; }
+    .btn-approve { background: rgba(34,197,94,.16); color: var(--green); border: 1px solid rgba(34,197,94,.4); }
+    .btn-reject { background: rgba(244,63,94,.16); color: var(--red); border: 1px solid rgba(244,63,94,.4); }
+    .btn-ghost { background: var(--elevated); color: var(--text); border: 1px solid var(--border); }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+    .tab.active { background: var(--accent); color: #081018; border-color: var(--accent); }
+    .meta { font-size: 12px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .body { font-size: 14px; line-height: 1.5; white-space: pre-wrap; margin: 8px 0 12px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .imgs { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+    .imgs img { width: 120px; height: 90px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+    .status-pill { font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+    .status-pending { background: rgba(245,158,11,.18); color: var(--gold); }
+    .status-approved { background: rgba(34,197,94,.18); color: var(--green); }
+    .status-rejected { background: rgba(244,63,94,.18); color: var(--red); }
+    .err { color: var(--red); font-size: 13px; margin-top: 10px; }
+    .empty { text-align: center; color: var(--muted); padding: 40px 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Pagiro <span class="badge">MODERATION</span></h1>
+    <div id="headerActions" style="display:none; gap:8px;">
+      <button class="btn-ghost" onclick="loadAll()">↻ Refresh</button>
+      <button class="btn-ghost" onclick="logout()">Sign out</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="loginSection" class="card login-box">
+      <h2 style="margin-top:0;">Moderator Sign-In</h2>
+      <p style="font-size:13px; color:var(--muted); margin-top:0;">
+        Sign in with your Supabase moderator account. Credentials stay only in your browser session.
+      </p>
+      <label>Supabase Project URL</label>
+      <input id="sbUrl" placeholder="https://xxxx.supabase.co" />
+      <label>Supabase Publishable / Anon Key</label>
+      <input id="sbKey" placeholder="sb_publishable_..." />
+      <label>Moderator Email</label>
+      <input id="email" type="email" placeholder="moderator@pagiro.app" />
+      <label>Password</label>
+      <input id="password" type="password" placeholder="••••••••" />
+      <div style="margin-top:16px;">
+        <button class="btn-primary" style="width:100%;" onclick="login()">Sign In to Console</button>
+      </div>
+      <div id="loginError" class="err"></div>
+    </section>
+
+    <section id="dashSection" style="display:none;">
+      <div class="tabs">
+        <button class="tab active" id="tab-comments" onclick="switchTab('comments')">Pending Comments (<span id="cnt-comments">0</span>)</button>
+        <button class="tab" id="tab-posts" onclick="switchTab('posts')">Pending Posts (<span id="cnt-posts">0</span>)</button>
+        <button class="tab" id="tab-clubs" onclick="switchTab('clubs')">Pending Clubs (<span id="cnt-clubs">0</span>)</button>
+        <button class="tab" id="tab-reported" onclick="switchTab('reported')">Reported (<span id="cnt-reported">0</span>)</button>
+        <button class="tab" id="tab-allposts" onclick="switchTab('allposts')">All Recent Posts</button>
+      </div>
+      <div id="listContainer"></div>
+    </section>
+  </main>
+
+  <script>
+    let state = {
+      url: localStorage.getItem('pagiro_sb_url') || '',
+      key: localStorage.getItem('pagiro_sb_key') || '',
+      token: sessionStorage.getItem('pagiro_mod_jwt') || '',
+      tab: 'comments',
+      data: { comments: [], posts: [], clubs: [], reported: [], allposts: [] }
+    };
+
+    document.getElementById('sbUrl').value = state.url;
+    document.getElementById('sbKey').value = state.key;
+
+    if (state.url && state.key && state.token) {
+      showDash();
+      loadAll();
+    }
+
+    async function login() {
+      const errEl = document.getElementById('loginError');
+      errEl.textContent = '';
+      const url = document.getElementById('sbUrl').value.trim().replace(/\/+$/, '');
+      const key = document.getElementById('sbKey').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      if (!url || !key || !email || !password) {
+        errEl.textContent = 'Please fill in all fields.';
+        return;
+      }
+      try {
+        const res = await fetch(`${url}/auth/v1/token?grant_type=password`, {
+          method: 'POST',
+          headers: { 'apikey': key, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const json = await res.json();
+        if (!res.ok || !json.access_token) {
+          throw new Error(json.error_description || json.msg || 'Invalid credentials');
+        }
+        state.url = url;
+        state.key = key;
+        state.token = json.access_token;
+        localStorage.setItem('pagiro_sb_url', url);
+        localStorage.setItem('pagiro_sb_key', key);
+        sessionStorage.setItem('pagiro_mod_jwt', json.access_token);
+        showDash();
+        loadAll();
+      } catch (e) {
+        errEl.textContent = e.message;
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem('pagiro_mod_jwt');
+      state.token = '';
+      document.getElementById('dashSection').style.display = 'none';
+      document.getElementById('headerActions').style.display = 'none';
+      document.getElementById('loginSection').style.display = 'block';
+    }
+
+    function showDash() {
+      document.getElementById('loginSection').style.display = 'none';
+      document.getElementById('dashSection').style.display = 'block';
+      document.getElementById('headerActions').style.display = 'flex';
+    }
+
+    function headers(extra = {}) {
+      return {
+        'apikey': state.key,
+        'Authorization': `Bearer ${state.token}`,
+        'Content-Type': 'application/json',
+        ...extra
+      };
+    }
+
+    async function sbGet(path) {
+      const res = await fetch(`${state.url}/rest/v1/${path}`, { headers: headers() });
+      if (res.status === 401) { logout(); return []; }
+      return res.ok ? await res.json() : [];
+    }
+
+    async function sbPatch(table, filter, payload) {
+      await fetch(`${state.url}/rest/v1/${table}?${filter}`, {
+        method: 'PATCH', headers: headers(), body: JSON.stringify(payload)
+      });
+      await loadAll();
+    }
+
+    async function sbDelete(table, filter) {
+      if (!confirm('Delete permanently?')) return;
+      await fetch(`${state.url}/rest/v1/${table}?${filter}`, {
+        method: 'DELETE', headers: headers()
+      });
+      await loadAll();
+    }
+
+    async function loadAll() {
+      const [comments, posts, clubs, reported, allposts] = await Promise.all([
+        sbGet('reader_comments?status=eq.pending&order=created_at.desc&limit=50'),
+        sbGet('reader_posts?status=eq.pending&order=created_at.desc&limit=50'),
+        sbGet('reader_communities?status=eq.pending&order=created_at.desc&limit=50'),
+        sbGet('reader_posts?report_count=gt.0&order=report_count.desc&limit=50'),
+        sbGet('reader_posts?order=created_at.desc&limit=40')
+      ]);
+      state.data = { comments, posts, clubs, reported, allposts };
+      document.getElementById('cnt-comments').textContent = comments.length;
+      document.getElementById('cnt-posts').textContent = posts.length;
+      document.getElementById('cnt-clubs').textContent = clubs.length;
+      document.getElementById('cnt-reported').textContent = reported.length;
+      render();
+    }
+
+    function switchTab(t) {
+      state.tab = t;
+      document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+      document.getElementById(`tab-${t}`).classList.add('active');
+      render();
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function render() {
+      const box = document.getElementById('listContainer');
+      const items = state.data[state.tab] || [];
+      if (!items.length) {
+        box.innerHTML = `<div class="card empty">All clear! Nothing pending in this queue.</div>`;
+        return;
+      }
+      if (state.tab === 'comments') {
+        box.innerHTML = items.map(c => `
+          <div class="card">
+            <div class="meta">
+              <strong>@${esc(c.author_name)}</strong>
+              <span class="status-pill status-${esc(c.status)}">${esc(c.status)}</span>
+              <span>Post ID: ${esc(c.post_id)}</span>
+            </div>
+            <div class="body">${esc(c.body)}</div>
+            <div class="actions">
+              <button class="btn-approve" onclick="sbPatch('reader_comments','id=eq.${esc(c.id)}',{status:'approved'})">✓ Approve</button>
+              <button class="btn-reject" onclick="sbPatch('reader_comments','id=eq.${esc(c.id)}',{status:'rejected'})">✕ Reject</button>
+              <button class="btn-ghost" onclick="sbDelete('reader_comments','id=eq.${esc(c.id)}')">Delete</button>
+            </div>
+          </div>
+        `).join('');
+      } else if (state.tab === 'clubs') {
+        box.innerHTML = items.map(c => `
+          <div class="card">
+            <div class="meta">
+              <strong>#${esc(c.name)}</strong> (${esc(c.slug)})
+              <span class="status-pill status-${esc(c.status)}">${esc(c.status)}</span>
+            </div>
+            <div class="body">${esc(c.description)}</div>
+            ${c.cover_url ? `<div class="imgs"><img src="${esc(c.cover_url)}" /></div>` : ''}
+            <div class="actions">
+              <button class="btn-approve" onclick="sbPatch('reader_communities','slug=eq.${esc(c.slug)}',{status:'approved'})">✓ Approve Club</button>
+              <button class="btn-reject" onclick="sbPatch('reader_communities','slug=eq.${esc(c.slug)}',{status:'rejected'})">✕ Reject</button>
+            </div>
+          </div>
+        `).join('');
+      } else {
+        box.innerHTML = items.map(p => {
+          const imgs = (p.image_url || '').split('|').filter(Boolean);
+          return `
+            <div class="card">
+              <div class="meta">
+                <strong>#${esc(p.community_slug)}</strong>
+                <span>@${esc(p.author_name)}</span>
+                <span class="status-pill status-${esc(p.status || 'approved')}">${esc(p.status || 'approved')}</span>
+                ${p.report_count > 0 ? `<span class="status-pill status-rejected">Reports: ${p.report_count}</span>` : ''}
+              </div>
+              <h3 style="margin:0 0 6px; font-size:16px;">${esc(p.title)}</h3>
+              <div class="body">${esc(p.body)}</div>
+              ${imgs.length ? `<div class="imgs">${imgs.map(u => `<a href="${esc(u)}" target="_blank"><img src="${esc(u)}" /></a>`).join('')}</div>` : ''}
+              <div class="actions">
+                <button class="btn-approve" onclick="sbPatch('reader_posts','id=eq.${esc(p.id)}',{status:'approved',report_count:0})">✓ Approve</button>
+                <button class="btn-reject" onclick="sbPatch('reader_posts','id=eq.${esc(p.id)}',{status:'rejected'})">✕ Reject / Hide</button>
+                <button class="btn-ghost" onclick="sbDelete('reader_posts','id=eq.${esc(p.id)}')">Delete</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+  </script>
+</body>
+</html>
