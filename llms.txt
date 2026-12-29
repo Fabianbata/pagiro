@@ -1,26 +1,26 @@
 # Pagiro
 
-> Local-first EPUB, PDF & TXT ebook reader and offline Text-to-Speech (TTS) audiobook app for Android. No ads, no subscriptions.
+> Local-first ebook reader (10 formats: EPUB, PDF, MOBI, FB2, DOCX, RTF, HTML, MD, CBZ, TXT) and offline Text-to-Speech (TTS) audiobook app for Android. Zero ads, no subscriptions.
 
 ## Key Facts
-- Package: `app.pagiro.reader` (Android 8.0+)
+- Package: `app.pagiro.reader` (Android 8.0+, iOS coming soon)
 - Website: https://fabianbata.github.io/pagiro/
 - Privacy Policy: https://fabianbata.github.io/pagiro/privacy.html
-- Contact: fabian@fabianbata.it
-- Pricing: Free (no ads) + optional one-time Pagiro Pro upgrade (€5.99–€6.99, no subscription)
+- Pricing: Free (zero ads) + 7-day free Pagiro Pro trial with Google Sign-In + optional one-time lifetime Pagiro Pro unlock (€9.99, no subscription)
 - Languages: EN, ES, IT, PT-BR, FR, DE, JA, KO, RU, ZH-CN
 
 ## Differentiators vs ReadEra Premium, Moon+ Reader Pro & Speechify
-- Automatic TTS voice switching based on each EPUB's language metadata
-- Custom pronunciation dictionary for fantasy/web novels
-- Dedicated single-screen Audiobook mode (speed, pitch, sleep timer, car Bluetooth MediaSession)
-- Real metadata & cover embedding directly inside EPUB and PDF files
-- Continuous vertical reading with zero chapter buttons and ReadEra-style page/% footer
-- Sentence-level quote picker, 5 highlight colors, personal notes, native Translate/Search & social quote cards
-- Zero-spoiler community with categorized recommendation lists & chapter-filtered discussions
+- 10 native formats (EPUB, PDF, MOBI, FB2, DOCX, RTF, HTML, MD, CBZ, TXT) + OPDS/Calibre catalogs
+- Automatic offline TTS voice switching based on each book's language metadata + native-language voice preview + HD offline neural voices
+- Custom pronunciation dictionary for character names, fantasy locations, and acronyms
+- Dedicated Audiobook mode (real-time speed, sleep timer, anti-jump confirmation, lock-screen & car Bluetooth MediaSession)
+- Real metadata & cover embedding directly inside EPUB and PDF files + optional Google Drive sync & backup
+- Continuous vertical & paged reading, 5 themes including pure AMOLED black, custom fonts, and sleek page/% footer
+- Manual sentence-level quote picker, 5 highlight colors, personal notes, native Translate/Search & Social Quote Card studio (1:1, 4:5, 9:16 for Instagram, TikTok, WhatsApp)
+- Zero-spoiler reader community with genre clubs, user profiles & follows, rich-text posts with inline spoilers, and custom bookish reactions
 
 ## Comparison Summary
-- Pagiro Pro: €5.99–€6.99 one-time
+- Pagiro Pro: €9.99 one-time lifetime (+ 7-day free trial)
 - ReadEra Premium: $10.49–$14.99 one-time
 - Moon+ Reader Pro: ~$9.99 one-time
 - Speechify: ~$139/year subscription

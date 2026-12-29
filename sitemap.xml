@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://fabianbata.github.io/pagiro/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://fabianbata.github.io/pagiro/en/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://fabianbata.github.io/pagiro/es/" />
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://fabianbata.github.io/pagiro/en/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://fabianbata.github.io/pagiro/en/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://fabianbata.github.io/pagiro/es/" />
@@ -34,7 +34,7 @@
   </url>
   <url>
     <loc>https://fabianbata.github.io/pagiro/es/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://fabianbata.github.io/pagiro/en/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://fabianbata.github.io/pagiro/es/" />
@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://fabianbata.github.io/pagiro/it/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://fabianbata.github.io/pagiro/en/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://fabianbata.github.io/pagiro/es/" />
@@ -66,7 +66,7 @@
   </url>
   <url>
     <loc>https://fabianbata.github.io/pagiro/pt/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://fabianbata.github.io/pagiro/en/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://fabianbata.github.io/pagiro/es/" />
@@ -82,7 +82,7 @@
   </url>
   <url>
     <loc>https://fabianbata.github.io/pagiro/fr/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://fabianbata.github.io/pagiro/en/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://fabianbata.github.io/pagiro/es/" />
@@ -98,7 +98,7 @@
   </url>
   <url>
     <loc>https://fabianbata.github.io/pagiro/de/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://fabianbata.github.io/pagiro/en/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://fabianbata.github.io/pagiro/es/" />
@@ -114,7 +114,7 @@
   </url>
   <url>
     <loc>https://fabianbata.github.io/pagiro/ja/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://fabianbata.github.io/pagiro/en/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://fabianbata.github.io/pagiro/es/" />
@@ -130,7 +130,7 @@
   </url>
   <url>
     <loc>https://fabianbata.github.io/pagiro/ko/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://fabianbata.github.io/pagiro/en/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://fabianbata.github.io/pagiro/es/" />
@@ -146,7 +146,7 @@
   </url>
   <url>
     <loc>https://fabianbata.github.io/pagiro/ru/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://fabianbata.github.io/pagiro/en/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://fabianbata.github.io/pagiro/es/" />
@@ -162,7 +162,7 @@
   </url>
   <url>
     <loc>https://fabianbata.github.io/pagiro/zh/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://fabianbata.github.io/pagiro/en/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://fabianbata.github.io/pagiro/es/" />
@@ -178,7 +178,7 @@
   </url>
   <url>
     <loc>https://fabianbata.github.io/pagiro/privacy.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.5</priority>
   </url>
 </urlset>

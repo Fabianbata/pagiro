@@ -8,6 +8,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&display=swap" rel="stylesheet" />
   <style>
+    @font-face {
+      font-family: 'Orbitron';
+      src: url('fonts/orbitron.ttf') format('truetype');
+      font-weight: 400 900;
+      font-style: normal;
+      font-display: swap;
+    }
     :root { --bg:#14171B; --surface:#1D2126; --line:#38424B; --blue:#2B5A98; --cyan:#5AA2D6; --text:#F4F6F8; --muted:#9AA7B4; }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: Inter, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
@@ -58,11 +65,11 @@
       <h2 id="h2"></h2>
       <p id="del"></p>
       <h2 id="h3"></h2>
-      <p><span id="emailLabel"></span> <a id="emailLink" href="mailto:fabian@fabianbata.it?subject=Pagiro%20Support">fabian@fabianbata.it</a></p>
+      <p><span id="emailLabel"></span> <a id="emailLink" href="#contact" rel="nofollow">Contact</a></p>
     </div>
 
     <footer>
-      <span>© 2026 Pagiro • app.pagiro.reader</span>
+      <span>© 2026 Pagiro by <a id="footAuthor" href="https://fabianbata.it/?utm_source=pagiro_privacy&amp;utm_medium=footer&amp;utm_campaign=app_website" target="_blank" rel="noopener">Fabian Bata</a></span>
       <a id="footerHome" href="index.html">Back to Pagiro</a>
     </footer>
   </div>
@@ -236,7 +243,9 @@
       const t = i18n[code] || i18n.en;
       document.documentElement.lang = code;
       document.getElementById('navHome').textContent = t.home;
+      document.getElementById('navHome').href = code + '/';
       document.getElementById('footerHome').textContent = t.back;
+      document.getElementById('footerHome').href = code + '/';
       document.getElementById('title').textContent = t.title;
       document.getElementById('meta').textContent = t.meta;
       document.getElementById('intro').textContent = t.intro;
@@ -247,7 +256,11 @@
       document.getElementById('h3').textContent = t.h3;
       document.getElementById('emailLabel').textContent = t.emailLabel;
       const mail = document.getElementById('emailLink');
-      mail.href = `mailto:fabian@fabianbata.it?subject=${encodeURIComponent(t.subject)}`;
+      const addr = 'fabian' + '@' + 'fabianbata.it';
+      mail.textContent = addr;
+      mail.href = 'mai' + 'lto:' + addr + '?subject=' + encodeURIComponent(t.subject);
+      const fa = document.getElementById('footAuthor');
+      if (fa) fa.href = 'https://fabianbata.it/?utm_source=pagiro_privacy&utm_medium=footer&utm_campaign=app_website&utm_content=' + encodeURIComponent(code);
       localStorage.setItem('pagiro_lang', code);
     }
 
