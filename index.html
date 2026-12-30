@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="canonical" href="https://fabianbata.github.io/pagiro/" />
+  <link rel="canonical" href="https://bitbeestudio.com/pagiro/" />
   <meta name="description" content="Read 10 ebook formats offline or listen with auto-language TTS voices, pronunciation dictionary, quote cards and a zero-spoiler community." />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#14171B" />
@@ -16,12 +16,12 @@
   <meta property="og:site_name" content="Pagiro" />
   <meta property="og:title" content="Pagiro — Offline EPUB Reader &amp; TTS Audiobook App" />
   <meta property="og:description" content="Read 10 ebook formats offline or listen with auto-language TTS voices, pronunciation dictionary, quote cards and a zero-spoiler community." />
-  <meta property="og:url" content="https://fabianbata.github.io/pagiro/" />
-  <meta property="og:image" content="https://fabianbata.github.io/pagiro/og/og-default.png" />
+  <meta property="og:url" content="https://bitbeestudio.com/pagiro/" />
+  <meta property="og:image" content="https://bitbeestudio.com/pagiro/og/og-default.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Pagiro — Offline EPUB Reader &amp; TTS Audiobook App" />
   <meta name="twitter:description" content="Read 10 ebook formats offline or listen with auto-language TTS voices, pronunciation dictionary, quote cards and a zero-spoiler community." />
-  <meta name="twitter:image" content="https://fabianbata.github.io/pagiro/og/og-default.png" />
+  <meta name="twitter:image" content="https://bitbeestudio.com/pagiro/og/og-default.png" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -29,8 +29,8 @@
   "name": "Pagiro",
   "operatingSystem": "Android 8.0+",
   "applicationCategory": "BooksAndReferenceApplication",
-  "url": "https://fabianbata.github.io/pagiro/",
-  "image": "https://fabianbata.github.io/pagiro/icon.png",
+  "url": "https://bitbeestudio.com/pagiro/",
+  "image": "https://bitbeestudio.com/pagiro/icon.png",
   "description": "Local-first ebook reader for 10 formats (EPUB, PDF, MOBI, FB2, DOCX, CBZ, TXT) and offline TTS audiobook player with automatic book-language voices, pronunciation dictionary, real metadata embedding, quote cards, Google Drive sync, and zero-spoiler community.",
   "offers": {
     "@type": "Offer",
@@ -39,9 +39,21 @@
     "description": "Free with zero ads, 7-day Pro trial with Google, optional lifetime Pagiro Pro one-time unlock (€9.99)"
   },
   "author": {
-    "@type": "Person",
-    "name": "Fabian Antonio Bata Barrios",
-    "email": "fabian@fabianbata.it"
+    "@type": "Organization",
+    "name": "BitBee Studio",
+    "url": "https://bitbeestudio.com/",
+    "email": "support@bitbeestudio.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BitBee Studio",
+    "url": "https://bitbeestudio.com/",
+    "logo": "https://bitbeestudio.com/icon.png",
+    "founder": {
+      "@type": "Person",
+      "name": "Fabian Antonio Bata Barrios",
+      "url": "https://fabianbata.it/"
+    }
   }
 }
   </script>
@@ -392,7 +404,7 @@
     </section>
 
     <footer>
-      <div>© 2026 Pagiro by <a id="footAuthor" href="https://fabianbata.it/?utm_source=pagiro_landing&amp;utm_medium=footer&amp;utm_campaign=app_website&amp;utm_content=en" target="_blank" rel="noopener">Fabian Bata</a></div>
+      <div>© 2026 Pagiro by <a id="footAuthor" href="https://bitbeestudio.com/en/?utm_source=pagiro_landing&amp;utm_medium=footer&amp;utm_campaign=app_website&amp;utm_content=en" target="_blank" rel="noopener">BitBee Studio</a></div>
       <div>
         <a id="footPrivacy" href="privacy.html">Privacy</a> ·
         <a id="footMail" href="#contact" rel="nofollow">Contact</a>
@@ -549,9 +561,9 @@
       document.getElementById('btn-reject-privacy-prefs').textContent = t.pmReject;
       const _fm = document.getElementById('footMail');
       _fm.textContent = t.contact;
-      _fm.href = 'mai' + 'lto:' + 'fabian' + '@' + 'fabianbata.it' + '?subject=' + encodeURIComponent(t.subj);
+      _fm.href = 'mai' + 'lto:' + 'support' + '@' + 'bitbeestudio.com' + '?subject=' + encodeURIComponent(t.subj);
       const _fa = document.getElementById('footAuthor');
-      if (_fa) _fa.href = 'https://fabianbata.it/?utm_source=pagiro_landing&utm_medium=footer&utm_campaign=app_website&utm_content=' + encodeURIComponent(code);
+      if (_fa) _fa.href = 'https://bitbeestudio.com/' + encodeURIComponent(code) + '/?utm_source=pagiro_landing&utm_medium=footer&utm_campaign=app_website&utm_content=' + encodeURIComponent(code);
       localStorage.setItem('pagiro_lang', code);
     }
 

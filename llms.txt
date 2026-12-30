@@ -3,9 +3,11 @@
 > Local-first ebook reader (10 formats: EPUB, PDF, MOBI, FB2, DOCX, RTF, HTML, MD, CBZ, TXT) and offline Text-to-Speech (TTS) audiobook app for Android. Zero ads, no subscriptions.
 
 ## Key Facts
+- Publisher: BitBee Studio (https://bitbeestudio.com/)
 - Package: `app.pagiro.reader` (Android 8.0+, iOS coming soon)
-- Website: https://fabianbata.github.io/pagiro/
-- Privacy Policy: https://fabianbata.github.io/pagiro/privacy.html
+- Website: https://bitbeestudio.com/pagiro/
+- Privacy Policy: https://bitbeestudio.com/pagiro/privacy.html
+- Contact: support@bitbeestudio.com
 - Pricing: Free (zero ads) + 7-day free Pagiro Pro trial with Google Sign-In + optional one-time lifetime Pagiro Pro unlock (€9.99, no subscription)
 - Languages: EN, ES, IT, PT-BR, FR, DE, JA, KO, RU, ZH-CN
 

@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pagiro — Privacy Policy</title>
+  <title>Pagiro — Privacy Policy | BitBee Studio</title>
+  <link rel="icon" type="image/png" href="icon.png?v=2" />
+  <link rel="canonical" href="https://bitbeestudio.com/pagiro/privacy.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&display=swap" rel="stylesheet" />
@@ -31,6 +33,7 @@
     .muted { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
     ul { padding-left: 20px; }
     li { margin-bottom: 8px; }
+    code { background: rgba(255,255,255,0.06); padding: 1px 6px; border-radius: 6px; font-size: 0.88em; }
     .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 24px; margin-top: 18px; }
     footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
   </style>
@@ -38,7 +41,7 @@
 <body>
   <div class="wrap">
     <header>
-      <a class="brand" href="index.html">Pag<span>iro</span></a>
+      <a class="brand" id="brandHome" href="index.html">Pag<span>iro</span></a>
       <div class="controls">
         <a href="index.html" id="navHome">Home</a>
         <select id="langSelect" aria-label="Language">
@@ -66,10 +69,11 @@
       <p id="del"></p>
       <h2 id="h3"></h2>
       <p><span id="emailLabel"></span> <a id="emailLink" href="#contact" rel="nofollow">Contact</a></p>
+      <p class="muted" style="margin:10px 0 0;font-size:0.84rem;"><span id="altLabel"></span> <a id="altEmailLink" href="#contact" rel="nofollow">Support</a></p>
     </div>
 
     <footer>
-      <span>© 2026 Pagiro by <a id="footAuthor" href="https://fabianbata.it/?utm_source=pagiro_privacy&amp;utm_medium=footer&amp;utm_campaign=app_website" target="_blank" rel="noopener">Fabian Bata</a></span>
+      <span>© 2026 Pagiro by <a id="footAuthor" href="https://bitbeestudio.com/en/?utm_source=pagiro_privacy&amp;utm_medium=footer&amp;utm_campaign=app_website" target="_blank" rel="noopener">BitBee Studio</a></span>
       <a id="footerHome" href="index.html">Back to Pagiro</a>
     </footer>
   </div>
@@ -78,163 +82,173 @@
     const i18n = {
       en: {
         home:"Home", back:"Back to Pagiro", title:"Privacy Policy",
-        meta:"Last updated: December 2026 • Package: app.pagiro.reader",
-        intro:"Pagiro is a local-first ebook reader and offline Text-to-Speech (TTS) listener. Your ebooks stay on your device and are never uploaded to our servers.",
+        meta:"Last updated: December 2026 • Package: app.pagiro.reader • Data Controller: Fabian Antonio Bata Barrios (BitBee Studio)",
+        intro:"Pagiro is a local-first ebook reader and offline Text-to-Speech (TTS) audiobook app published by BitBee Studio. Your ebooks stay strictly on your device and are never uploaded to our servers.",
         h1:"1. Data We Process",
         l1:[
-          "<strong>Local files:</strong> EPUB, PDF, and TXT files remain strictly on your device.",
-          "<strong>Optional Google Sign-In:</strong> Only if you sign in, we process your email to link your Pagiro Pro license and optional newsletter preference.",
-          "<strong>Purchases:</strong> Processed by Google Play Billing. We store only the verification token and order ID required to confirm your entitlement.",
-          "<strong>Analytics & Crash Reports:</strong> Anonymous usage and crash diagnostics via Firebase (GA4 & Crashlytics) to improve stability.",
-          "<strong>Community (optional):</strong> Text-only comments and recommendations you voluntarily post are visible to other users. You can report content or block users inside the app."
+          "<strong>Local files:</strong> All 10 supported formats (EPUB, PDF, MOBI, FB2, DOCX, RTF, HTML, MD, CBZ, TXT) remain strictly on your device.",
+          "<strong>Optional Google Sign-In:</strong> Only if you choose to sign in, we use your email address to manage your one-time 7-day Pagiro Pro trial, license entitlement, and optional newsletter preference.",
+          "<strong>User-owned Google Drive backup (optional):</strong> Backups use Google's minimal <code>drive.file</code> scope and are stored strictly inside your own My Drive / Pagiro folder.",
+          "<strong>Purchases:</strong> Processed securely by Google Play Billing. We store only the verification token and order ID required to confirm your Pagiro Pro license.",
+          "<strong>Analytics &amp; Crash Reports:</strong> Anonymous stability and usage diagnostics via Firebase (GA4 &amp; Crashlytics). Website analytics activate only with your consent (Google Consent Mode v2).",
+          "<strong>Community (optional):</strong> Posts, comments, profiles, and images you voluntarily share are visible to other readers. Report and block tools plus link moderation are built in."
         ],
-        h2:"2. Account Deletion",
-        del:"You can delete your account and data directly inside the app via <strong>Settings → Delete account &amp; data</strong>, or by emailing us below.",
-        h3:"3. Contact", emailLabel:"Email:", subject:"[Pagiro] Support & Privacy Request"
+        h2:"2. Account & Data Deletion",
+        del:"You can permanently delete your account and associated data directly inside the app via <strong>Settings → Delete account &amp; data</strong>, or by emailing us below.",
+        h3:"3. Contact", emailLabel:"Privacy email:", altLabel:"Support:", subject:"[Pagiro / BitBee Studio] Support & Privacy Request"
       },
       es: {
         home:"Inicio", back:"Volver a Pagiro", title:"Política de Privacidad",
-        meta:"Última actualización: diciembre de 2026 • Paquete: app.pagiro.reader",
-        intro:"Pagiro es un lector local de ebooks y audiolibro TTS offline. Tus archivos permanecen en tu dispositivo y nunca se suben a nuestros servidores.",
+        meta:"Última actualización: diciembre de 2026 • Paquete: app.pagiro.reader • Responsable: Fabian Antonio Bata Barrios (BitBee Studio)",
+        intro:"Pagiro es un lector local de ebooks y audiolibros TTS offline publicado por BitBee Studio. Tus libros permanecen exclusivamente en tu dispositivo y nunca se suben a nuestros servidores.",
         h1:"1. Datos que tratamos",
         l1:[
-          "<strong>Archivos locales:</strong> Tus EPUB, PDF y TXT permanecen exclusivamente en tu teléfono.",
-          "<strong>Inicio de sesión opcional con Google:</strong> Solo si inicias sesión, usamos tu correo para vincular tu licencia Pagiro Pro y, si lo aceptas, novedades.",
-          "<strong>Compras:</strong> Procesadas por Google Play Billing. Solo guardamos el token de verificación y el ID de pedido necesarios para validar tu licencia.",
-          "<strong>Analítica y fallos:</strong> Métricas anónimas de uso y errores con Firebase (GA4 y Crashlytics) para mejorar la app.",
-          "<strong>Comunidad (opcional):</strong> Los comentarios y listas de texto que publiques serán visibles para otros usuarios. Puedes reportar o bloquear usuarios dentro de la app."
+          "<strong>Archivos locales:</strong> Los 10 formatos compatibles (EPUB, PDF, MOBI, FB2, DOCX, RTF, HTML, MD, CBZ y TXT) permanecen exclusivamente en tu teléfono.",
+          "<strong>Inicio de sesión opcional con Google:</strong> Solo si decides acceder, usamos tu correo para gestionar la prueba única de 7 días de Pagiro Pro, tu licencia y la suscripción opcional a novedades.",
+          "<strong>Backup en tu propio Google Drive (opcional):</strong> Usamos el permiso mínimo <code>drive.file</code> para guardar copias únicamente dentro de tu carpeta Mi unidad / Pagiro.",
+          "<strong>Compras:</strong> Procesadas por Google Play Billing. Solo guardamos el token de verificación y el ID de pedido necesarios para validar tu licencia Pagiro Pro.",
+          "<strong>Analítica y fallos:</strong> Diagnóstico anónimo de uso y estabilidad con Firebase (GA4 y Crashlytics). En la web la analítica solo se activa con tu consentimiento (Google Consent Mode v2).",
+          "<strong>Comunidad (opcional):</strong> Las publicaciones, comentarios, perfiles e imágenes que compartas voluntariamente son visibles para otros lectores. Incluye herramientas de reporte, bloqueo y moderación de enlaces."
         ],
-        h2:"2. Eliminación de cuenta",
-        del:"Puedes eliminar tu cuenta y datos desde <strong>Ajustes → Eliminar cuenta y datos</strong>, o escribiéndonos al correo de soporte.",
-        h3:"3. Contacto", emailLabel:"Correo:", subject:"[Pagiro] Consulta de soporte / privacidad"
+        h2:"2. Eliminación de cuenta y datos",
+        del:"Puedes eliminar tu cuenta y datos directamente dentro de la app en <strong>Ajustes → Eliminar cuenta y datos</strong>, o escribiéndonos al correo de contacto.",
+        h3:"3. Contacto", emailLabel:"Correo de privacidad:", altLabel:"Soporte:", subject:"[Pagiro / BitBee Studio] Consulta de soporte / privacidad"
       },
       it: {
         home:"Home", back:"Torna a Pagiro", title:"Informativa sulla Privacy",
-        meta:"Ultimo aggiornamento: dicembre 2026 • Pacchetto: app.pagiro.reader",
-        intro:"Pagiro è un lettore ebook locale e riproduttore TTS offline. I tuoi libri restano sul tuo dispositivo e non vengono mai caricati sui nostri server.",
+        meta:"Ultimo aggiornamento: dicembre 2026 • Pacchetto: app.pagiro.reader • Titolare: Fabian Antonio Bata Barrios (BitBee Studio)",
+        intro:"Pagiro è un lettore ebook locale e player audiolibri TTS offline pubblicato da BitBee Studio. I tuoi libri restano esclusivamente sul tuo dispositivo e non vengono mai caricati sui nostri server.",
         h1:"1. Dati trattati",
         l1:[
-          "<strong>File locali:</strong> I file EPUB, PDF e TXT restano esclusivamente sul tuo telefono.",
-          "<strong>Accesso Google opzionale:</strong> Solo se accedi, usiamo la tua email per collegare la licenza Pagiro Pro e la preferenza newsletter.",
-          "<strong>Acquisti:</strong> Gestiti da Google Play Billing. Salviamo solo il token di verifica e l'ID ordine per confermare la licenza.",
-          "<strong>Analisi e crash:</strong> Diagnostica anonima tramite Firebase (GA4 e Crashlytics) per migliorare la stabilità.",
-          "<strong>Community (opzionale):</strong> Commenti e liste pubblicati volontariamente sono visibili agli altri utenti. Puoi segnalare o bloccare utenti nell'app."
+          "<strong>File locali:</strong> Tutti i 10 formati supportati (EPUB, PDF, MOBI, FB2, DOCX, RTF, HTML, MD, CBZ, TXT) restano esclusivamente sul tuo telefono.",
+          "<strong>Accesso Google opzionale:</strong> Solo se accedi, usiamo la tua email per gestire la prova gratuita di 7 giorni di Pagiro Pro, la licenza e la preferenza newsletter opzionale.",
+          "<strong>Backup sul tuo Google Drive (opzionale):</strong> Usiamo il permesso minimo <code>drive.file</code> per salvare le copie esclusivamente nella tua cartella Il mio Drive / Pagiro.",
+          "<strong>Acquisti:</strong> Gestiti da Google Play Billing. Salviamo solo il token di verifica e l'ID ordine per confermare la licenza Pagiro Pro.",
+          "<strong>Analisi e crash:</strong> Diagnostica anonima tramite Firebase (GA4 e Crashlytics). Sul sito le statistiche si attivano solo con il tuo consenso (Google Consent Mode v2).",
+          "<strong>Community (opzionale):</strong> Post, commenti, profili e immagini pubblicati volontariamente sono visibili agli altri lettori, con strumenti integrati di segnalazione, blocco e moderazione link."
         ],
-        h2:"2. Eliminazione account",
-        del:"Puoi eliminare account e dati direttamente da <strong>Impostazioni → Elimina account e dati</strong>, oppure via email.",
-        h3:"3. Contatti", emailLabel:"Email:", subject:"[Pagiro] Supporto e Privacy"
+        h2:"2. Eliminazione account e dati",
+        del:"Puoi eliminare account e dati direttamente da <strong>Impostazioni → Elimina account e dati</strong>, oppure scrivendoci qui sotto.",
+        h3:"3. Contatti", emailLabel:"Email privacy:", altLabel:"Supporto:", subject:"[Pagiro / BitBee Studio] Supporto e Privacy"
       },
       pt: {
         home:"Início", back:"Voltar ao Pagiro", title:"Política de Privacidade",
-        meta:"Última atualização: dezembro de 2026 • Pacote: app.pagiro.reader",
-        intro:"O Pagiro é um leitor local de ebooks e áudio TTS offline. Seus livros ficam no seu dispositivo e nunca são enviados para nossos servidores.",
+        meta:"Última atualização: dezembro de 2026 • Pacote: app.pagiro.reader • Responsável: Fabian Antonio Bata Barrios (BitBee Studio)",
+        intro:"O Pagiro é um leitor local de ebooks e audiolivros TTS offline publicado pelo BitBee Studio. Seus livros ficam no seu dispositivo e nunca são enviados para nossos servidores.",
         h1:"1. Dados tratados",
         l1:[
-          "<strong>Arquivos locais:</strong> EPUB, PDF e TXT permanecem exclusivamente no seu aparelho.",
-          "<strong>Login opcional com Google:</strong> Somente se você entrar, usamos seu e-mail para vincular sua licença Pagiro Pro.",
-          "<strong>Compras:</strong> Processadas pelo Google Play Billing. Armazenamos apenas o token de verificação e ID do pedido.",
-          "<strong>Análises e falhas:</strong> Diagnóstico anônimo via Firebase (GA4 e Crashlytics).",
-          "<strong>Comunidade (opcional):</strong> Comentários e listas publicados voluntariamente ficam visíveis aos outros usuários, com opção de denunciar ou bloquear."
+          "<strong>Arquivos locais:</strong> Todos os 10 formatos suportados (EPUB, PDF, MOBI, FB2, DOCX, RTF, HTML, MD, CBZ, TXT) permanecem exclusivamente no seu aparelho.",
+          "<strong>Login opcional com Google:</strong> Somente se você entrar, usamos seu e-mail para gerenciar o teste único de 7 dias do Pagiro Pro e sua licença.",
+          "<strong>Backup no seu Google Drive (opcional):</strong> Usamos o escopo mínimo <code>drive.file</code> apenas na sua própria pasta Meu Drive / Pagiro.",
+          "<strong>Compras:</strong> Processadas pelo Google Play Billing. Armazenamos apenas o token de verificação e o ID do pedido.",
+          "<strong>Análises e falhas:</strong> Diagnóstico anônimo via Firebase (GA4 e Crashlytics). No site, as estatísticas só são ativadas com seu consentimento.",
+          "<strong>Comunidade (opcional):</strong> Publicações, comentários e perfis compartilhados voluntariamente ficam visíveis aos leitores, com denúncia, bloqueio e moderação de links."
         ],
-        h2:"2. Exclusão de conta",
-        del:"Você pode excluir sua conta em <strong>Ajustes → Excluir conta e dados</strong> ou enviando um e-mail abaixo.",
-        h3:"3. Contato", emailLabel:"E-mail:", subject:"[Pagiro] Suporte e Privacidade"
+        h2:"2. Exclusão de conta e dados",
+        del:"Você pode excluir sua conta em <strong>Configurações → Excluir conta e dados</strong> ou enviando um e-mail abaixo.",
+        h3:"3. Contato", emailLabel:"E-mail de privacidade:", altLabel:"Suporte:", subject:"[Pagiro / BitBee Studio] Suporte e Privacidade"
       },
       fr: {
         home:"Accueil", back:"Retour à Pagiro", title:"Politique de confidentialité",
-        meta:"Dernière mise à jour : décembre 2026 • Paquet : app.pagiro.reader",
-        intro:"Pagiro est un lecteur d'ebooks local avec synthèse vocale TTS hors ligne. Vos fichiers restent sur votre appareil.",
+        meta:"Dernière mise à jour : décembre 2026 • Paquet : app.pagiro.reader • Responsable : Fabian Antonio Bata Barrios (BitBee Studio)",
+        intro:"Pagiro est un lecteur d'ebooks local avec synthèse vocale TTS hors ligne publié par BitBee Studio. Vos livres restent sur votre appareil et ne sont jamais envoyés vers nos serveurs.",
         h1:"1. Données traitées",
         l1:[
-          "<strong>Fichiers locaux :</strong> Vos EPUB, PDF et TXT restent uniquement sur votre téléphone.",
-          "<strong>Connexion Google facultative :</strong> Utilisée uniquement pour lier votre licence Pagiro Pro.",
+          "<strong>Fichiers locaux :</strong> Les 10 formats pris en charge (EPUB, PDF, MOBI, FB2, DOCX, RTF, HTML, MD, CBZ, TXT) restent uniquement sur votre téléphone.",
+          "<strong>Connexion Google facultative :</strong> Utilisée uniquement pour gérer l'essai Pro de 7 jours et votre licence Pagiro Pro.",
+          "<strong>Sauvegarde Google Drive personnelle (facultative) :</strong> Portée minimale <code>drive.file</code> limitée à votre propre dossier Mon Drive / Pagiro.",
           "<strong>Achats :</strong> Gérés par Google Play Billing (jeton de vérification et ID de commande uniquement).",
-          "<strong>Statistiques et crashs :</strong> Données anonymes via Firebase (GA4 & Crashlytics).",
-          "<strong>Communauté (facultatif) :</strong> Commentaires et listes publics avec fonctions signaler/bloquer intégrées."
+          "<strong>Statistiques et crashs :</strong> Données anonymes via Firebase (GA4 &amp; Crashlytics). Sur le site, activées uniquement avec votre consentement.",
+          "<strong>Communauté (facultatif) :</strong> Publications et commentaires publics avec signalement, blocage et modération des liens."
         ],
         h2:"2. Suppression du compte",
         del:"Supprimez votre compte via <strong>Paramètres → Supprimer le compte et les données</strong> ou par e-mail.",
-        h3:"3. Contact", emailLabel:"E-mail :", subject:"[Pagiro] Support et Confidentialité"
+        h3:"3. Contact", emailLabel:"E-mail confidentialité :", altLabel:"Support :", subject:"[Pagiro / BitBee Studio] Support et Confidentialité"
       },
       de: {
         home:"Start", back:"Zurück zu Pagiro", title:"Datenschutzerklärung",
-        meta:"Stand: Dezember 2026 • Paket: app.pagiro.reader",
-        intro:"Pagiro ist ein lokaler E-Book-Reader mit Offline-TTS. Deine Bücher bleiben auf deinem Gerät.",
+        meta:"Stand: Dezember 2026 • Paket: app.pagiro.reader • Verantwortlicher: Fabian Antonio Bata Barrios (BitBee Studio)",
+        intro:"Pagiro ist ein lokaler E-Book-Reader mit Offline-TTS von BitBee Studio. Deine Bücher bleiben ausschließlich auf deinem Gerät.",
         h1:"1. Verarbeitete Daten",
         l1:[
-          "<strong>Lokale Dateien:</strong> EPUB, PDF und TXT verbleiben auf deinem Smartphone.",
-          "<strong>Optionaler Google-Login:</strong> Nur zur Verknüpfung deiner Pagiro Pro-Lizenz.",
+          "<strong>Lokale Dateien:</strong> Alle 10 unterstützten Formate (EPUB, PDF, MOBI, FB2, DOCX, RTF, HTML, MD, CBZ, TXT) verbleiben auf deinem Smartphone.",
+          "<strong>Optionaler Google-Login:</strong> Nur für den 7-Tage-Pro-Test und die Verknüpfung deiner Pagiro Pro-Lizenz.",
+          "<strong>Eigenes Google-Drive-Backup (optional):</strong> Ausschließlich minimaler <code>drive.file</code>-Zugriff in deinem eigenen Ordner Meine Ablage / Pagiro.",
           "<strong>Käufe:</strong> Abgewickelt über Google Play Billing (nur Verifizierungstoken und Bestell-ID).",
-          "<strong>Analyse & Abstürze:</strong> Anonyme Diagnose über Firebase (GA4 & Crashlytics).",
-          "<strong>Community (optional):</strong> Öffentliche Textbeiträge mit Melden- und Blockieren-Funktion."
+          "<strong>Analyse &amp; Abstürze:</strong> Anonyme Diagnose über Firebase (GA4 &amp; Crashlytics). Auf der Website nur nach Einwilligung.",
+          "<strong>Community (optional):</strong> Öffentliche Beiträge mit Melden-, Blockieren- und Link-Moderationsfunktionen."
         ],
-        h2:"2. Konto löschen",
-        del:"Du kannst dein Konto direkt unter <strong>Einstellungen → Konto &amp; Daten löschen</strong> entfernen.",
-        h3:"3. Kontakt", emailLabel:"E-Mail:", subject:"[Pagiro] Support & Datenschutz"
+        h2:"2. Konto & Daten löschen",
+        del:"Du kannst dein Konto direkt unter <strong>Einstellungen → Konto &amp; Daten löschen</strong> oder per E-Mail entfernen.",
+        h3:"3. Kontakt", emailLabel:"Datenschutz-E-Mail:", altLabel:"Support:", subject:"[Pagiro / BitBee Studio] Support & Datenschutz"
       },
       ja: {
         home:"ホーム", back:"Pagiroに戻る", title:"プライバシーポリシー",
-        meta:"最終更新: 2026年12月 • パッケージ: app.pagiro.reader",
-        intro:"PagiroはオフラインTTS対応のローカル電子書籍リーダーです。書籍ファイルは端末内に保存され、サーバーへ送信されません。",
+        meta:"最終更新: 2026年12月 • パッケージ: app.pagiro.reader • 運営者: Fabian Antonio Bata Barrios (BitBee Studio)",
+        intro:"PagiroはBitBee Studioが提供するオフラインTTS対応のローカル電子書籍リーダーです。書籍ファイルは端末内に保存され、サーバーへ送信されません。",
         h1:"1. 処理するデータ",
         l1:[
-          "<strong>ローカルファイル:</strong> EPUB・PDF・TXTは端末内のみに保存されます。",
-          "<strong>Googleログイン（任意）:</strong> Pagiro Proライセンス連携のみに使用します。",
+          "<strong>ローカルファイル:</strong> 全10形式（EPUB・PDF・MOBI・FB2・DOCX・RTF・HTML・MD・CBZ・TXT）は端末内のみに保存されます。",
+          "<strong>Googleログイン（任意）:</strong> 7日間Pro無料体験およびPagiro Proライセンス連携のみに使用します。",
+          "<strong>Googleドライブバックアップ（任意）:</strong> 最小権限 <code>drive.file</code> を使用し、ご自身のマイドライブ / Pagiro にのみ保存されます。",
           "<strong>購入情報:</strong> Google Play Billingで処理し、検証トークンと注文IDのみ保持します。",
           "<strong>分析とクラッシュ:</strong> Firebase (GA4 / Crashlytics) による匿名診断。",
-          "<strong>コミュニティ（任意）:</strong> 投稿は公開され、通報・ブロック機能を備えています。"
+          "<strong>コミュニティ（任意）:</strong> 投稿は公開され、通報・ブロック・リンクモデレーション機能を備えています。"
         ],
-        h2:"2. アカウント削除",
+        h2:"2. アカウントとデータの削除",
         del:"アプリ内の<strong>設定 → アカウントとデータを削除</strong>または下記メールから削除できます。",
-        h3:"3. お問い合わせ", emailLabel:"メール:", subject:"[Pagiro] サポート・プライバシー"
+        h3:"3. お問い合わせ", emailLabel:"プライバシー連絡先:", altLabel:"サポート:", subject:"[Pagiro / BitBee Studio] サポート・プライバシー"
       },
       ko: {
         home:"홈", back:"Pagiro로 돌아가기", title:"개인정보 처리방침",
-        meta:"최종 업데이트: 2026년 12월 • 패키지: app.pagiro.reader",
-        intro:"Pagiro는 오프라인 TTS를 지원하는 로컬 전자책 리더입니다. 책 파일은 기기 밖으로 전송되지 않습니다.",
+        meta:"최종 업데이트: 2026년 12월 • 패키지: app.pagiro.reader • 운영자: Fabian Antonio Bata Barrios (BitBee Studio)",
+        intro:"Pagiro는 BitBee Studio가 제공하는 오프라인 TTS 로컬 전자책 리더입니다. 책 파일은 기기 밖으로 전송되지 않습니다.",
         h1:"1. 처리하는 데이터",
         l1:[
-          "<strong>로컬 파일:</strong> EPUB, PDF, TXT 파일은 기기에만 저장됩니다.",
-          "<strong>선택적 Google 로그인:</strong> Pagiro Pro 라이선스 연결에만 사용됩니다.",
+          "<strong>로컬 파일:</strong> 지원되는 10가지 형식(EPUB, PDF, MOBI, FB2, DOCX, RTF, HTML, MD, CBZ, TXT)은 기기에만 저장됩니다.",
+          "<strong>선택적 Google 로그인:</strong> 7일 Pro 체험 및 Pagiro Pro 라이선스 연결에만 사용됩니다.",
+          "<strong>개인 Google 드라이브 백업(선택):</strong> 최소 권한 <code>drive.file</code>로 본인 드라이브의 Pagiro 폴더에만 저장됩니다.",
           "<strong>결제:</strong> Google Play Billing으로 처리되며 검증 토큰과 주문 ID만 저장합니다.",
           "<strong>분석 및 오류:</strong> Firebase (GA4, Crashlytics) 익명 진단.",
-          "<strong>커뮤니티(선택):</strong> 신고 및 차단 기능이 제공됩니다."
+          "<strong>커뮤니티(선택):</strong> 신고, 차단 및 링크 검토 기능이 제공됩니다."
         ],
-        h2:"2. 계정 삭제",
+        h2:"2. 계정 및 데이터 삭제",
         del:"앱 내 <strong>설정 → 계정 및 데이터 삭제</strong> 또는 아래 이메일로 요청할 수 있습니다.",
-        h3:"3. 문의", emailLabel:"이메일:", subject:"[Pagiro] 지원 및 개인정보 문의"
+        h3:"3. 문의", emailLabel:"개인정보 문의:", altLabel:"지원:", subject:"[Pagiro / BitBee Studio] 지원 및 개인정보 문의"
       },
       ru: {
         home:"Главная", back:"Назад в Pagiro", title:"Политика конфиденциальности",
-        meta:"Обновлено: декабрь 2026 • Пакет: app.pagiro.reader",
-        intro:"Pagiro — локальная читалка и офлайн TTS-плеер. Ваши книги остаются на устройстве и не загружаются на сервер.",
+        meta:"Обновлено: декабрь 2026 • Пакет: app.pagiro.reader • Оператор: Fabian Antonio Bata Barrios (BitBee Studio)",
+        intro:"Pagiro — локальная читалка и офлайн TTS-плеер от BitBee Studio. Ваши книги остаются на устройстве и не загружаются на наши серверы.",
         h1:"1. Какие данные мы обрабатываем",
         l1:[
-          "<strong>Локальные файлы:</strong> EPUB, PDF и TXT хранятся только на вашем телефоне.",
-          "<strong>Вход через Google (по желанию):</strong> Только для привязки лицензии Pagiro Pro.",
+          "<strong>Локальные файлы:</strong> Все 10 форматов (EPUB, PDF, MOBI, FB2, DOCX, RTF, HTML, MD, CBZ, TXT) хранятся только на вашем телефоне.",
+          "<strong>Вход через Google (по желанию):</strong> Только для 7-дневного пробного Pro и привязки лицензии Pagiro Pro.",
+          "<strong>Бэкап на ваш Google Диск (по желанию):</strong> Минимальный доступ <code>drive.file</code> только к вашей папке Мой диск / Pagiro.",
           "<strong>Покупки:</strong> Через Google Play Billing (храним только токен проверки и ID заказа).",
           "<strong>Аналитика и сбои:</strong> Анонимная диагностика Firebase (GA4 и Crashlytics).",
-          "<strong>Сообщество (по желанию):</strong> Есть функции жалобы и блокировки пользователей."
+          "<strong>Сообщество (по желанию):</strong> Встроены жалобы, блокировка и модерация ссылок."
         ],
         h2:"2. Удаление аккаунта",
         del:"Вы можете удалить аккаунт в <strong>Настройки → Удалить аккаунт и данные</strong> или по почте ниже.",
-        h3:"3. Контакты", emailLabel:"Почта:", subject:"[Pagiro] Поддержка и конфиденциальность"
+        h3:"3. Контакты", emailLabel:"Почта приватности:", altLabel:"Поддержка:", subject:"[Pagiro / BitBee Studio] Поддержка и конфиденциальность"
       },
       zh: {
         home:"首页", back:"返回 Pagiro", title:"隐私政策",
-        meta:"最后更新：2026年12月 • 包名：app.pagiro.reader",
-        intro:"Pagiro 是一款本地电子书阅读器与离线 TTS 听书应用。您的电子书仅保存在设备上，绝不会上传至服务器。",
+        meta:"最后更新：2026年12月 • 包名：app.pagiro.reader • 数据控制者：Fabian Antonio Bata Barrios (BitBee Studio)",
+        intro:"Pagiro 是由 BitBee Studio 开发的本地电子书阅读器与离线 TTS 听书应用。您的电子书仅保存在设备上，绝不会上传至我们的服务器。",
         h1:"1. 我们处理的数据",
         l1:[
-          "<strong>本地文件：</strong> EPUB、PDF 和 TXT 仅保存在您的设备中。",
-          "<strong>可选 Google 登录：</strong> 仅用于绑定您的 Pagiro Pro 授权。",
+          "<strong>本地文件：</strong> 全部 10 种格式（EPUB、PDF、MOBI、FB2、DOCX、RTF、HTML、MD、CBZ、TXT）仅保存在您的设备中。",
+          "<strong>可选 Google 登录：</strong> 仅用于管理 7 天 Pro 试用资格与 Pagiro Pro 授权。",
+          "<strong>个人 Google Drive 备份（可选）：</strong> 仅使用最小权限 <code>drive.file</code>，保存在您自己的云端硬盘 / Pagiro 目录中。",
           "<strong>购买信息：</strong> 由 Google Play Billing 处理，仅保存验证令牌与订单号。",
           "<strong>分析与崩溃报告：</strong> 通过 Firebase (GA4 与 Crashlytics) 收集匿名诊断信息。",
-          "<strong>社区（可选）：</strong> 支持举报内容与屏蔽用户。"
+          "<strong>社区（可选）：</strong> 内置举报、屏蔽用户与链接审核功能。"
         ],
-        h2:"2. 删除账号",
+        h2:"2. 删除账号与数据",
         del:"您可在应用内 <strong>设置 → 删除账号与数据</strong> 或通过下方邮箱申请删除。",
-        h3:"3. 联系我们", emailLabel:"邮箱：", subject:"[Pagiro] 支持与隐私咨询"
+        h3:"3. 联系我们", emailLabel:"隐私邮箱：", altLabel:"支持邮箱：", subject:"[Pagiro / BitBee Studio] 支持与隐私咨询"
       }
     };
 
@@ -242,6 +256,7 @@
     function applyLang(code) {
       const t = i18n[code] || i18n.en;
       document.documentElement.lang = code;
+      document.getElementById('brandHome').href = code + '/';
       document.getElementById('navHome').textContent = t.home;
       document.getElementById('navHome').href = code + '/';
       document.getElementById('footerHome').textContent = t.back;
@@ -255,12 +270,17 @@
       document.getElementById('del').innerHTML = t.del;
       document.getElementById('h3').textContent = t.h3;
       document.getElementById('emailLabel').textContent = t.emailLabel;
+      document.getElementById('altLabel').textContent = t.altLabel;
       const mail = document.getElementById('emailLink');
-      const addr = 'fabian' + '@' + 'fabianbata.it';
+      const addr = 'privacy' + '@' + 'bitbeestudio.com';
       mail.textContent = addr;
       mail.href = 'mai' + 'lto:' + addr + '?subject=' + encodeURIComponent(t.subject);
+      const altMail = document.getElementById('altEmailLink');
+      const altAddr = 'support' + '@' + 'bitbeestudio.com';
+      altMail.textContent = altAddr;
+      altMail.href = 'mai' + 'lto:' + altAddr + '?subject=' + encodeURIComponent(t.subject);
       const fa = document.getElementById('footAuthor');
-      if (fa) fa.href = 'https://fabianbata.it/?utm_source=pagiro_privacy&utm_medium=footer&utm_campaign=app_website&utm_content=' + encodeURIComponent(code);
+      if (fa) fa.href = 'https://bitbeestudio.com/' + encodeURIComponent(code) + '/?utm_source=pagiro_privacy&utm_medium=footer&utm_campaign=app_website&utm_content=' + encodeURIComponent(code);
       localStorage.setItem('pagiro_lang', code);
     }
 
