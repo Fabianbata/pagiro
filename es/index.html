@@ -471,7 +471,9 @@
   <script>
     function initGaIfAllowed() { /* GTM loaded in <head> with Consent Mode v2 */ }
     function trackEvent(name, params) {
-      window.dataLayer.push(Object.assign({ event: name }, params || {}));
+      const p = params || {};
+      if (typeof gtag === 'function') gtag('event', name, p);
+      window.dataLayer.push(Object.assign({ event: name }, p));
     }
     function esc(s) {
       return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -578,14 +580,16 @@
       localStorage.setItem('pagiro_lang', code);
     }
 
-    document.getElementById('cmpBtnFree').addEventListener('click', () => { compareMode = 'free'; renderComparison(sel.value); trackEvent('toggle_compare_mode', { mode: 'free', lang: sel.value }); });
-    document.getElementById('cmpBtnPro').addEventListener('click', () => { compareMode = 'pro'; renderComparison(sel.value); trackEvent('toggle_compare_mode', { mode: 'pro', lang: sel.value }); });
-    document.getElementById('heroCta').addEventListener('click', () => trackEvent('click_google_play', { location: 'hero', lang: sel.value }));
-    document.getElementById('bottomCta').addEventListener('click', () => trackEvent('click_google_play', { location: 'bottom_cta', lang: sel.value }));
+    document.getElementById('cmpBtnFree').addEventListener('click', () => { compareMode = 'free'; renderComparison(sel.value); trackEvent('toggle_compare_mode', { compare_plan: 'free', lang: sel.value }); });
+    document.getElementById('cmpBtnPro').addEventListener('click', () => { compareMode = 'pro'; renderComparison(sel.value); trackEvent('toggle_compare_mode', { compare_plan: 'pro', lang: sel.value }); });
+    document.getElementById('heroCta').addEventListener('click', () => trackEvent('click_google_play', { location: 'hero', lang: sel.value, transport_type: 'beacon' }));
+    document.getElementById('bottomCta').addEventListener('click', () => trackEvent('click_google_play', { location: 'bottom_cta', lang: sel.value, transport_type: 'beacon' }));
     document.getElementById('heroIos').addEventListener('click', () => trackEvent('click_ios_coming_soon', { location: 'hero', lang: sel.value }));
     document.getElementById('bottomIos').addEventListener('click', () => trackEvent('click_ios_coming_soon', { location: 'bottom_cta', lang: sel.value }));
-    document.getElementById('footMail').addEventListener('click', () => trackEvent('click_contact_email', { lang: sel.value }));
-    document.getElementById('footAuthor').addEventListener('click', () => trackEvent('click_author_footer', { lang: sel.value }));
+    document.getElementById('navPrivacy').addEventListener('click', () => trackEvent('click_privacy_policy', { location: 'nav', lang: sel.value, transport_type: 'beacon' }));
+    document.getElementById('footPrivacy').addEventListener('click', () => trackEvent('click_privacy_policy', { location: 'footer', lang: sel.value, transport_type: 'beacon' }));
+    document.getElementById('footMail').addEventListener('click', () => trackEvent('click_contact_email', { lang: sel.value, transport_type: 'beacon' }));
+    document.getElementById('footAuthor').addEventListener('click', () => trackEvent('click_author_footer', { lang: sel.value, transport_type: 'beacon' }));
     document.getElementById('faqList').addEventListener('toggle', (e) => {
       if (e.target && e.target.open) trackEvent('expand_faq', { question: (e.target.querySelector('summary')?.textContent || '').slice(0, 60), lang: sel.value });
     }, true);
@@ -595,15 +599,15 @@
       if (!_sc50 && pct >= 0.5) { _sc50 = true; trackEvent('scroll_depth', { percent: 50, lang: sel.value }); }
       if (!_sc90 && pct >= 0.9) { _sc90 = true; trackEvent('scroll_depth', { percent: 90, lang: sel.value }); }
     }, { passive: true });
-    trackEvent('view_lang_page', { lang: sel.value });
 
     const saved = localStorage.getItem('pagiro_lang');
     const browser = (navigator.language || 'en').slice(0, 2).toLowerCase();
     const initial = 'es';
     sel.value = initial;
     applyLang(initial);
+    trackEvent('view_lang_page', { lang: initial });
     sel.addEventListener('change', () => {
-      trackEvent('change_language', { lang: sel.value });
+      trackEvent('change_language', { lang: sel.value, transport_type: 'beacon' });
       window.location.href = '../' + sel.value + '/';
     });
 

@@ -204,11 +204,11 @@
 
     async function loadAll() {
       const [comments, posts, clubs, reported, allposts] = await Promise.all([
-        sbGet('reader_comments?status=eq.pending&order=created_at.desc&limit=50'),
-        sbGet('reader_posts?status=eq.pending&order=created_at.desc&limit=50'),
-        sbGet('reader_communities?status=eq.pending&order=created_at.desc&limit=50'),
-        sbGet('reader_posts?report_count=gt.0&order=report_count.desc&limit=50'),
-        sbGet('reader_posts?order=created_at.desc&limit=40')
+        sbGet('pagiro_reader_comments?status=eq.pending&order=created_at.desc&limit=50'),
+        sbGet('pagiro_reader_posts?status=eq.pending&order=created_at.desc&limit=50'),
+        sbGet('pagiro_reader_communities?status=eq.pending&order=created_at.desc&limit=50'),
+        sbGet('pagiro_reader_posts?report_count=gt.0&order=report_count.desc&limit=50'),
+        sbGet('pagiro_reader_posts?order=created_at.desc&limit=40')
       ]);
       state.data = { comments, posts, clubs, reported, allposts };
       document.getElementById('cnt-comments').textContent = comments.length;
@@ -246,9 +246,9 @@
             </div>
             <div class="body">${esc(c.body)}</div>
             <div class="actions">
-              <button class="btn-approve" onclick="sbPatch('reader_comments','id=eq.${esc(c.id)}',{status:'approved'})">✓ Approve</button>
-              <button class="btn-reject" onclick="sbPatch('reader_comments','id=eq.${esc(c.id)}',{status:'rejected'})">✕ Reject</button>
-              <button class="btn-ghost" onclick="sbDelete('reader_comments','id=eq.${esc(c.id)}')">Delete</button>
+              <button class="btn-approve" onclick="sbPatch('pagiro_reader_comments','id=eq.${esc(c.id)}',{status:'approved'})">✓ Approve</button>
+              <button class="btn-reject" onclick="sbPatch('pagiro_reader_comments','id=eq.${esc(c.id)}',{status:'rejected'})">✕ Reject</button>
+              <button class="btn-ghost" onclick="sbDelete('pagiro_reader_comments','id=eq.${esc(c.id)}')">Delete</button>
             </div>
           </div>
         `).join('');
@@ -262,8 +262,8 @@
             <div class="body">${esc(c.description)}</div>
             ${c.cover_url ? `<div class="imgs"><img src="${esc(c.cover_url)}" /></div>` : ''}
             <div class="actions">
-              <button class="btn-approve" onclick="sbPatch('reader_communities','slug=eq.${esc(c.slug)}',{status:'approved'})">✓ Approve Club</button>
-              <button class="btn-reject" onclick="sbPatch('reader_communities','slug=eq.${esc(c.slug)}',{status:'rejected'})">✕ Reject</button>
+              <button class="btn-approve" onclick="sbPatch('pagiro_reader_communities','slug=eq.${esc(c.slug)}',{status:'approved'})">✓ Approve Club</button>
+              <button class="btn-reject" onclick="sbPatch('pagiro_reader_communities','slug=eq.${esc(c.slug)}',{status:'rejected'})">✕ Reject</button>
             </div>
           </div>
         `).join('');
@@ -282,9 +282,9 @@
               <div class="body">${esc(p.body)}</div>
               ${imgs.length ? `<div class="imgs">${imgs.map(u => `<a href="${esc(u)}" target="_blank"><img src="${esc(u)}" /></a>`).join('')}</div>` : ''}
               <div class="actions">
-                <button class="btn-approve" onclick="sbPatch('reader_posts','id=eq.${esc(p.id)}',{status:'approved',report_count:0})">✓ Approve</button>
-                <button class="btn-reject" onclick="sbPatch('reader_posts','id=eq.${esc(p.id)}',{status:'rejected'})">✕ Reject / Hide</button>
-                <button class="btn-ghost" onclick="sbDelete('reader_posts','id=eq.${esc(p.id)}')">Delete</button>
+                <button class="btn-approve" onclick="sbPatch('pagiro_reader_posts','id=eq.${esc(p.id)}',{status:'approved',report_count:0})">✓ Approve</button>
+                <button class="btn-reject" onclick="sbPatch('pagiro_reader_posts','id=eq.${esc(p.id)}',{status:'rejected'})">✕ Reject / Hide</button>
+                <button class="btn-ghost" onclick="sbDelete('pagiro_reader_posts','id=eq.${esc(p.id)}')">Delete</button>
               </div>
             </div>
           `;
