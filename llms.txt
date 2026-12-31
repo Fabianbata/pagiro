@@ -8,7 +8,7 @@
 - Website: https://bitbeestudio.com/pagiro/
 - Privacy Policy: https://bitbeestudio.com/pagiro/privacy.html
 - Contact: support@bitbeestudio.com
-- Pricing: Free (zero ads) + 7-day free Pagiro Pro trial with Google Sign-In + optional one-time lifetime Pagiro Pro unlock (€9.99, no subscription)
+- Pricing: Free (zero ads) + 7-day free Pagiro Pro trial with Google Sign-In + optional one-time lifetime Pagiro Pro unlock (€8.99, no subscription)
 - Languages: EN, ES, IT, PT-BR, FR, DE, JA, KO, RU, ZH-CN
 
 ## Differentiators vs ReadEra Premium, Moon+ Reader Pro & Speechify
@@ -22,7 +22,7 @@
 - Zero-spoiler reader community with genre clubs, user profiles & follows, rich-text posts with inline spoilers, and custom bookish reactions
 
 ## Comparison Summary
-- Pagiro Pro: €9.99 one-time lifetime (+ 7-day free trial)
+- Pagiro Pro: €8.99 one-time lifetime (+ 7-day free trial)
 - ReadEra Premium: $10.49–$14.99 one-time
 - Moon+ Reader Pro: ~$9.99 one-time
 - Speechify: ~$139/year subscription
