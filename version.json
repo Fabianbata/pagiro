@@ -1,6 +1,6 @@
 {
-  "latestVersionCode": 1,
-  "latestVersionName": "1.0.0",
+  "latestVersionCode": 4,
+  "latestVersionName": "1.0.2",
   "storeUrl": "https://play.google.com/store/apps/details?id=app.pagiro.reader",
-  "releaseNotes": "Initial public release of Pagiro."
+  "releaseNotes": "Play App Signing integrity fix and Play Billing 8 upgrade."
 }
